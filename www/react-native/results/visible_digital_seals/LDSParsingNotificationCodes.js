@@ -1,6 +1,7 @@
 import { exec } from "../../internal/bridge";
 
 export const LDSParsingNotificationCodes = {
+    UNKNOWN: -1,
     ASN_CERTIFICATE_INCORRECT_VERSION: 0x90000001,
     ASN_CERTIFICATE_NON_MATCHING_SIGNATURE_ALGORITHM: 0x90000002,
     ASN_CERTIFICATE_INCORRECT_TIME_CODING: 0x90000003,

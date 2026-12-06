@@ -21,8 +21,7 @@ let package = Package(
                 .product(name: "DocumentReader", package: "DocumentReader-Swift-Package")
             ],
             path: "ios",
-            exclude: ["RNDocumentReader.h", "RNDocumentReader.m"],
-            publicHeadersPath: "spm"
+            exclude: ["RNDocumentReader.swift", "RNDocumentReader.m"]
         )
     ]
 )

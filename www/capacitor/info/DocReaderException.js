@@ -21,6 +21,7 @@ export class DocReaderException {
 }
 
 export const ErrorCodes = {
+    UNKNOWN: -1,
     INITIALIZATION_CORE_ABSENT: 0,
     INITIALIZATION_FAILED: 1,
     INCORRECT_SCENARIO: 2,

@@ -1,4 +1,5 @@
 export const GraphicFieldType = {
+    UNKNOWN: -1,
     PORTRAIT: 201,
     FINGERPR: 202,
     EYE: 203,
