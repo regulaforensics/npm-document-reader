@@ -3,51 +3,50 @@
  * of the graphic data obtained while reading the document filling fields or barcodes.
  */
 export declare enum GraphicFieldType {
-    UNKNOWN,
     /** Photo of the document owner. */
-    PORTRAIT,
+    PORTRAIT = 201,
     /** Fingerprint of the document owner. */
-    FINGERPR,
+    FINGERPR = 202,
     /** Iris of the document owner. */
-    EYE,
+    EYE = 203,
     /** Signature of the document owner. */
-    SIGNATURE,
+    SIGNATURE = 204,
     /** Barcode image. */
-    BAR_CODE,
+    BAR_CODE = 205,
     /** Image of the citizenship proving document. */
-    PROOF_OF_CITIZENSHIP,
+    PROOF_OF_CITIZENSHIP = 206,
     /** Document image. */
-    DOCUMENT_IMAGE,
+    DOCUMENT_IMAGE = 207,
     /** Color dynamic area in the document. */
-    COLOR_DYNAMIC,
+    COLOR_DYNAMIC = 209,
     /** Ghost portrait. */
-    GHOST_PORTRAIT,
+    GHOST_PORTRAIT = 210,
     /** Stamp. */
-    STAMP,
+    STAMP = 211,
     /** Portrait of child. */
-    PORTRAIT_OF_CHILD,
+    PORTRAIT_OF_CHILD = 212,
     /** Contact chip. */
-    CONTACT_CHIP,
+    CONTACT_CHIP = 213,
     /** Other image type. */
-    OTHER,
+    OTHER = 250,
     /** Fingerprint, left thumb. */
-    FINGER_LEFT_THUMB,
+    FINGER_LEFT_THUMB = 300,
     /** Fingerprint, left index. */
-    FINGER_LEFT_INDEX,
+    FINGER_LEFT_INDEX = 301,
     /** Fingerprint, left middle. */
-    FINGER_LEFT_MIDDLE,
+    FINGER_LEFT_MIDDLE = 302,
     /** Fingerprint, left ring. */
-    FINGER_LEFT_RING,
+    FINGER_LEFT_RING = 303,
     /** Fingerprint, left little. */
-    FINGER_LEFT_LITTLE,
+    FINGER_LEFT_LITTLE = 304,
     /** Fingerprint, right thumb. */
-    FINGER_RIGHT_THUMB,
+    FINGER_RIGHT_THUMB = 305,
     /** Fingerprint, right index. */
-    FINGER_RIGHT_INDEX,
+    FINGER_RIGHT_INDEX = 306,
     /** Fingerprint, right middle. */
-    FINGER_RIGHT_MIDDLE,
+    FINGER_RIGHT_MIDDLE = 307,
     /** Fingerprint, right ring. */
-    FINGER_RIGHT_RING,
+    FINGER_RIGHT_RING = 308,
     /** Fingerprint, right little. */
-    FINGER_RIGHT_LITTLE
+    FINGER_RIGHT_LITTLE = 309
 }

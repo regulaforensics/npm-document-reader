@@ -15,14 +15,14 @@ export declare class DataRetrieval {
 }
 
 export declare enum MDLDocRequestPreset {
-    ALL,
-    AGE,
-    STANDARD_ID,
-    TRAVEL,
-    DRIVERS_LICENSE,
+    ALL = 0,
+    AGE = 1,
+    STANDARD_ID = 2,
+    TRAVEL = 3,
+    DRIVERS_LICENSE = 4,
 }
 
 export declare enum MDLDeviceRetrieval {
-    NFC,
-    BLE,
+    NFC = 1,
+    BLE = 2,
 }

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<plugin id="@regulaforensics/document-reader" version="9.11.1482-rc" xmlns="http://apache.org/cordova/ns/plugins/1.0">
+<plugin id="@regulaforensics/document-reader" version="9.11.1483-rc" xmlns="http://apache.org/cordova/ns/plugins/1.0">
   <name>DocumentReader</name>
   <description>Cordova plugin for Regula Document Reader SDK</description>
   <license>commercial</license>
@@ -12,22 +12,24 @@
   <platform name="ios" package="swift">
     <config-file target="config.xml" parent="/widget">
       <feature name="DocumentReader">
-        <param name="ios-package" value="CDVDocumentReader" />
+        <param name="ios-package" value="CVDDocumentReader" />
       </feature>
       <preference name="deployment-target" value="16.0" />
-      <preference name="SwiftVersion" value="5" />
     </config-file>
-    <source-file src="ios/CDVDocumentReader.swift" />
-    <source-file src="ios/Implementation.swift" />
-    <source-file src="ios/Decoder.swift" />
-    <source-file src="ios/Config.swift" />
-    <source-file src="ios/Utils.swift" />
+    <header-file src="ios/CVDDocumentReader.h" />
+    <source-file src="ios/CVDDocumentReader.m" />
+    <header-file src="ios/RGLWMain.h" />
+    <source-file src="ios/RGLWMain.m" />
+    <header-file src="ios/RGLWJSONConstructor.h" />
+    <source-file src="ios/RGLWJSONConstructor.m" />
+    <header-file src="ios/RGLWConfig.h" />
+    <source-file src="ios/RGLWConfig.m" />
     <podspec>
       <config>
         <source url="https://github.com/regulaforensics/podspecs.git" />
       </config>
       <pods>
-        <pod name="DocumentReaderStage" spec="9.11.7497" nospm="true" />
+        <pod name="DocumentReaderStage" spec="9.11.7498" nospm="true" />
       </pods>
     </podspec>
   </platform>

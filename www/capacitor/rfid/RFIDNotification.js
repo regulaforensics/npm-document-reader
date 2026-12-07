@@ -29,7 +29,6 @@ export class RFIDNotification {
 }
 
 export const RFIDNotificationCodes = {
-    UNKNOWN: -1,
     ERROR: 65536,
     DOCUMENT_READY: 65537,
     READ_PROTOCOL4: 65539,

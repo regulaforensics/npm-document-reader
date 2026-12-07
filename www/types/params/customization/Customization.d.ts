@@ -560,36 +560,33 @@ export declare class Customization {
 }
 
 export declare enum Cap {
-    UNKNOWN,
-    BUTT,
-    ROUND,
-    SQUARE,
+    BUTT = 0,
+    ROUND = 1,
+    SQUARE = 2,
 }
 
 export declare enum FrameShapeType {
-    UNKNOWN,
     /** Camera frame is rectangle. */
-    LINE,
+    LINE = 0,
     /** Camera frame only consists of corners of the rectangle. */
-    CORNER,
+    CORNER = 1,
 }
 
 /**
  * Button tags for UI customization.
  */
 export declare enum CustomButtonTag {
-    UNKNOWN,
-    CLOSE,
-    TORCH,
-    CAPTURE,
-    CHANGE_FRAME,
-    SKIP,
-    CAMERA_SWITCH,
+    CLOSE = 1001,
+    TORCH = 1002,
+    CAPTURE = 1003,
+    CHANGE_FRAME = 1004,
+    SKIP = 1005,
+    CAMERA_SWITCH = 1006,
 }
 
 export declare enum CustomizationTheme {
     /** Increased opacity and more contrast. */
-    CLEAR,
+    CLEAR = 0,
     /** Transparent, revealing the content beneath. */
-    LIQUID_GLASS,
+    LIQUID_GLASS = 1,
 }

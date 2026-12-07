@@ -93,87 +93,87 @@ export declare class RFIDScenario {
 
 export declare enum RFIDAuthenticationProcedureType {
     /** Not defined. */
-    UNDEFINED,
+    UNDEFINED = 0,
     /** Standard authentication procedure. */
-    STANDARD,
+    STANDARD = 1,
     /** Advanced authentication procedure. */
-    ADVANCED,
+    ADVANCED = 2,
     /** General authentication procedure. */
-    GENERAL,
+    GENERAL = 3,
 }
 
 export declare enum RFIDPasswordType {
     /** Unknown type. */
-    UNDEFINED,
+    UNDEFINED = 0,
     /** MRZ. */
-    MRZ,
+    MRZ = 1,
     /** CAN. */
-    CAN,
+    CAN = 2,
     /** PIN. */
-    PIN,
+    PIN = 3,
     /** PUK. */
-    PUK,
+    PUK = 4,
     /** eSign-PIN. */
-    PIN_ESIGN,
+    PIN_ESIGN = 5,
     /** Scanning Area Identifier (for eDL application). */
-    SAI,
+    SAI = 6,
     /** MRZHash. */
-    MRZ_HASH,
+    MRZ_HASH = 7,
     /** PinLocal. */
-    PIN_LOCAL,
+    PIN_LOCAL = 8,
 }
 
 export declare enum RFIDSDKProfilerType {
     /** Will be returned if getByValue if a non-existent was passed. */
-    UNKNOWN,
+    UNKNOWN = -1,
     /** Doc 9303, 6th edition, 2006. */
-    DOC_9303_EDITION_2006,
+    DOC_9303_EDITION_2006 = 1,
     /** LDS and PKI Maintenance, v2.0, May 21, 2014. */
-    DOC_9303_LDS_PKI_MAINTENANCE,
+    DOC_9303_LDS_PKI_MAINTENANCE = 2,
 }
 
 export declare enum RFIDTerminalType {
     /** Not defined. */
-    UNDEFINED,
+    UNDEFINED = 0,
     /** Inspection system. */
-    INSPECTION_SYSTEM,
+    INSPECTION_SYSTEM = 1,
     /** Authentication terminal */
-    AUTHENTICATION_TERMINAL,
+    AUTHENTICATION_TERMINAL = 2,
     /** Signature terminal. */
-    SIGNATURE_TERMINAL,
+    SIGNATURE_TERMINAL = 3,
     /** Unauthenticated terminal. */
-    UNAUTHENTICATED_TERMINAL,
+    UNAUTHENTICATED_TERMINAL = 4,
 }
 
 export declare enum SignManagementAction {
     /** Not identified. */
-    UNDEFINED,
+    UNDEFINED = 0,
     /** Create PIN. */
-    CREATE_PIN,
+    CREATE_PIN = 1,
     /** Change PIN. */
-    CHANGE_PIN,
+    CHANGE_PIN = 2,
     /** Unblock PIN */
-    UNBLOCK_PIN,
+    UNBLOCK_PIN = 3,
     /** Terminate PIN. */
-    TERMINATE_PIN,
+    TERMINATE_PIN = 4,
     /** Generate keys. */
-    GENERATE_KEYS,
+    GENERATE_KEYS = 5,
     /** Terminate keys. */
-    TERMINATE_KEYS,
+    TERMINATE_KEYS = 6,
     /** Sign data. */
-    SIGN_DATA,
+    SIGN_DATA = 7,
 }
 
 export declare enum RFIDReadingBufferSize {
     /** Standard length. */
-    STANDARD_LENGTH,
+    STANDARD_LENGTH = 0,
     /** Extended length. */
-    EXTENDED_LENGTH,
+    EXTENDED_LENGTH = -1,
 }
 
 export declare enum RFIDAccessControl {
-    DEFAULT,
-    CHIP_ACCESS_BAC,
-    CHIP_ACCESS_PACE,
-    LOCAL_PIN,
+    DEFAULT = 0,
+    CHIP_ACCESS_BAC = 1,
+    CHIP_ACCESS_PACE = 2,
+    LOCAL_PIN = 3,
 }

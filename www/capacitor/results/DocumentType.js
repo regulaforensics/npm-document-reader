@@ -51,7 +51,6 @@ export class DocumentType {
 }
 
 export const DocFormat = {
-    UNKNOWN: -1,
     ID1: 0,
     ID2: 1,
     ID3: 2,
