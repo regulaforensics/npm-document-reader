@@ -1,52 +1,11 @@
-#import "RNDocumentReader.h"
+#import <React/RCTEventEmitter.h>
+#import <React/RCTBridgeModule.h>
 
-@implementation RNDocumentReader
-RCT_EXPORT_MODULE();
+@interface RCT_EXTERN_MODULE(RNDocumentReader, RCTEventEmitter)
 
-static NSMutableArray<RCTResponseSenderBlock>* _firedCallbacks = nil;
-- (NSMutableArray<RCTResponseSenderBlock>*)firedCallbacks {
-    if (_firedCallbacks == nil) _firedCallbacks = @[].mutableCopy;
-    return _firedCallbacks;
-}
-
-- (NSArray<NSString*>*)supportedEvents {
-    return @[completionEvent,
-             databaseProgressEvent,
-             rfidOnProgressEvent,
-             rfidOnChipDetectedEvent,
-             rfidOnRetryReadChipEvent,
-             paCertificateCompletionEvent,
-             taCertificateCompletionEvent,
-             taSignatureCompletionEvent,
-             aaChallengeCompletionEvent,
-             paceProtocolCompletionEvent,
-             caProtocolCompletionEvent,
-             drVideoEncoderCompletionEvent,
-             drOnCustomButtonTappedEvent];
-}
-
-static bool hasListeners;
-- (void)startObserving { hasListeners = YES; }
-- (void)stopObserving { hasListeners = NO; }
-
-UIViewController*(^RGLWRootViewController)(void) = ^UIViewController*(){
-    return RCTPresentedViewController();
-};
-
-RCT_EXPORT_METHOD(exec:(NSString*)method:(NSArray*)args:(RCTPromiseResolveBlock)resolve:(RCTPromiseRejectBlock)reject) {
-    RGLWCallback callback = ^(id _Nullable data) {
-        if ([self.firedCallbacks containsObject:resolve]) return;
-        [self.firedCallbacks addObject:resolve];
-        resolve([RGLWJSONConstructor toSendable:data]);
-    };
-    
-    RGLWEventSender sendEvent = ^(NSString* event, id data) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            if (hasListeners) [self sendEventWithName:event body:[RGLWJSONConstructor toSendable:data]];
-        });
-    };
-    
-    [RGLWMain methodCall:method :args :callback :sendEvent];
-}
+RCT_EXTERN_METHOD(exec: (NSString*)method
+                  newArgs:(NSArray*)newArgs
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject)
 
 @end

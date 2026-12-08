@@ -1,4 +1,5 @@
 export const SecurityFeatureType = {
+    UNKNOWN: -2,
     NONE: -1,
     BLANK: 0,
     FILL: 1,

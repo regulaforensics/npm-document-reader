@@ -81,6 +81,7 @@ export const Scenario = {
 }
 
 export const DocReaderOrientation = {
+    UNKNOWN: -1,
     ALL: 0,
     PORTRAIT: 1,
     LANDSCAPE: 2,

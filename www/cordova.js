@@ -1195,8 +1195,8 @@ class DocumentReader {
 
     async retrieveData(retrieval, options) {
         var func = "startRetrieveData";
-        if (options?.withoutUI == _mdl_DataRetrieval__WEBPACK_IMPORTED_MODULE_112__.MDLDeviceRetrieval.NFC) func = "engageDeviceNFC";
-        if (options?.withoutUI == _mdl_DataRetrieval__WEBPACK_IMPORTED_MODULE_112__.MDLDeviceRetrieval.BLE) func = "engageDeviceBLE";
+        if (options?.withoutUI == _mdl_DataRetrieval__WEBPACK_IMPORTED_MODULE_112__.MDLDeviceRetrieval.NFC) func = "retrieveDataNFC";
+        if (options?.withoutUI == _mdl_DataRetrieval__WEBPACK_IMPORTED_MODULE_112__.MDLDeviceRetrieval.BLE) func = "retrieveDataBLE";
 
         var response = await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)(func, [retrieval.toJson(), options?.engagement?.toJson()]);
         var jsonObject = JSON.parse(response);
@@ -1374,6 +1374,7 @@ class DocReaderException {
 }
 
 const ErrorCodes = {
+    UNKNOWN: -1,
     INITIALIZATION_CORE_ABSENT: 0,
     INITIALIZATION_FAILED: 1,
     INCORRECT_SCENARIO: 2,
@@ -1518,6 +1519,7 @@ const Scenario = {
 }
 
 const DocReaderOrientation = {
+    UNKNOWN: -1,
     ALL: 0,
     PORTRAIT: 1,
     LANDSCAPE: 2,
@@ -1879,48 +1881,48 @@ function _setPaCertificateCompletion(completion) {
         var jsonObject = JSON.parse(json)
         var serialNumber = jsonObject["serialNumber"]
         var issuer = _rfid_PAResourcesIssuer__WEBPACK_IMPORTED_MODULE_6__.PAResourcesIssuer.fromJson(jsonObject["issuer"])
-        return [serialNumber, issuer, async certificates => {
-            await exec("providePACertificates", [certificates])
+        return [serialNumber, issuer, certificates => {
+            exec("providePACertificates", [certificates])
         }]
     })
 }
 
 function _setTaCertificateCompletion(completion) {
     _setEvent("ta_certificate_completion", completion, data => {
-        return [data, async certificates => {
-            await exec("provideTACertificates", [certificates])
+        return [data, certificates => {
+            exec("provideTACertificates", [certificates])
         }]
     })
 }
 
 function _setTaSignatureCompletion(completion) {
     _setEvent("ta_signature_completion", completion, json => {
-        return [_rfid_TAChallenge__WEBPACK_IMPORTED_MODULE_7__.TAChallenge.fromJson(JSON.parse(json)), async signature => {
-            await exec("provideTASignature", [signature])
+        return [_rfid_TAChallenge__WEBPACK_IMPORTED_MODULE_7__.TAChallenge.fromJson(JSON.parse(json)), signature => {
+            exec("provideTASignature", [signature])
         }]
     })
 }
 
 function _setAAChallengeCompletion(completion) {
     _setEvent("aaChallengeCompletionEvent", completion, json => {
-        return [json, async challenge => {
-            await exec("provideAAChallenge", [challenge])
+        return [json, challenge => {
+            exec("provideAAChallenge", [challenge])
         }]
     })
 }
 
 function _setPACEProtocolCompletion(completion) {
     _setEvent("paceProtocolCompletionEvent", completion, json => {
-        return [JSON.parse(json).map(item => _rfid_PACEProtocol__WEBPACK_IMPORTED_MODULE_8__.PACEProtocol.fromJson(item)), async protocol => {
-            await exec("selectPACEProtocol", [protocol])
+        return [JSON.parse(json).map(item => _rfid_PACEProtocol__WEBPACK_IMPORTED_MODULE_8__.PACEProtocol.fromJson(item)), protocol => {
+            exec("selectPACEProtocol", [protocol])
         }]
     })
 }
 
 function _setCAProtocolCompletion(completion) {
     _setEvent("caProtocolCompletionEvent", completion, json => {
-        return [JSON.parse(json).map(item => _rfid_CAProtocol__WEBPACK_IMPORTED_MODULE_9__.CAProtocol.fromJson(item)), async protocol => {
-            await exec("selectCAProtocol", [protocol])
+        return [JSON.parse(json).map(item => _rfid_CAProtocol__WEBPACK_IMPORTED_MODULE_9__.CAProtocol.fromJson(item)), protocol => {
+            exec("selectCAProtocol", [protocol])
         }]
     })
 }
@@ -3491,17 +3493,20 @@ class Customization {
 }
 
 const Cap = {
+    UNKNOWN: -1,
     BUTT: 0,
     ROUND: 1,
     SQUARE: 2
 };
 
 const FrameShapeType = {
+    UNKNOWN: -1,
     LINE: 0,
     CORNER: 1
 };
 
 const CustomButtonTag = {
+    UNKNOWN: -1,
     CLOSE: 1001,
     TORCH: 1002,
     CAPTURE: 1003,
@@ -3817,6 +3822,7 @@ class CustomizationContentModes {
 }
 
 const ViewContentMode = {
+    UNKNOWN: -1,
     SCALE_TO_FILL: 0,
     SCALE_ASPECT_FIT: 1,
     SCALE_ASPECT_FILL: 2,
@@ -3999,6 +4005,7 @@ class Font {
 }
 
 const FontStyle = {
+    UNKNOWN: -1,
     NORMAL: 0,
     BOLD: 1,
     ITALIC: 2,
@@ -5842,6 +5849,7 @@ const MeasureSystem = {
 };
 
 const MRZFormat = {
+    UNKNOWN: "",
     FORMAT_1X30: "1x30",
     FORMAT_3X30: "3x30",
     FORMAT_2X36: "2x36",
@@ -7179,6 +7187,7 @@ class DocumentType {
 }
 
 const DocFormat = {
+    UNKNOWN: -1,
     ID1: 0,
     ID2: 1,
     ID3: 2,
@@ -7865,6 +7874,7 @@ class Results {
 }
 
 const ProcessingFinishedStatus = {
+    UNKNOWN: -1,
     NOT_READY: 0,
     READY: 1,
     TIMEOUT: 2
@@ -7919,7 +7929,7 @@ const ResultType = {
     RFID_ORIGINAL_GRAPHICS: 105,
     RFID_DTC_VC: 109,
     MDL_PARSED_RESPONSE: 121,
-    VDS_NC: 124,
+    VDSNC: 124,
     VDS: 125,
 };
 
@@ -7975,6 +7985,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   Authenticity: () => (/* binding */ Authenticity)
 /* harmony export */ });
 const Authenticity = {
+    UNKNOWN: -1,
     NONE: 0,
     UV_LUMINESCENCE: 1,
     IR_B900: 2,
@@ -7995,7 +8006,7 @@ const Authenticity = {
     LIVENESS: 2097152,
     OCR: 4194304,
     MRZ: 8388608,
-    PROPERT: 33554432,
+    PROPERTY: 33554432,
     STATUS_ONLY: 2147483648,
 }
 
@@ -8176,6 +8187,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   CheckDiagnose: () => (/* binding */ CheckDiagnose)
 /* harmony export */ });
 const CheckDiagnose = {
+    UNKNOWN: 0,
     PASS: 1,
     INVALID_INPUT_DATA: 2,
     INTERNAL_ERROR: 3,
@@ -8323,6 +8335,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   SecurityFeatureType: () => (/* binding */ SecurityFeatureType)
 /* harmony export */ });
 const SecurityFeatureType = {
+    UNKNOWN: -2,
     NONE: -1,
     BLANK: 0,
     FILL: 1,
@@ -8500,6 +8513,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BarcodeStatus: () => (/* binding */ BarcodeStatus)
 /* harmony export */ });
 const BarcodeStatus = {
+    UNKNOWN: -1,
     NO_ERR: 0,
     INVALID_RESULT: 140,
     NULL_PTR_ERR: -6001,
@@ -8547,6 +8561,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BarcodeType: () => (/* binding */ BarcodeType)
 /* harmony export */ });
 const BarcodeType = {
+    UNKNOWN: 0,
     BCT_CODE128: 1,
     CODE39: 2,
     EAN8: 3,
@@ -8680,6 +8695,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const ImageQualityCheckType = {
+    UNKNOWN: -1,
     IMAGE_GLARES: 0,
     IMAGE_FOCUS: 1,
     IMAGE_RESOLUTION: 2,
@@ -9416,6 +9432,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const RFIDDataFileType = {
+  UNKNOWN: -1,
   UNSPECIFIED: 0,
   PASSPORT_DG1: 1,
   PASSPORT_DG2: 2,
@@ -9962,6 +9979,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   CheckResult: () => (/* binding */ CheckResult)
 /* harmony export */ });
 const CheckResult = {
+    UNKNOWN: -1,
     ERROR: 0,
     OK: 1,
     WAS_NOT_DONE: 2
@@ -10246,6 +10264,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const LDSParsingErrorCodes = {
+    UNKNOWN: -1,
     OK: 0x00000001,
     ASN_INCORRECT_DATA: 0x80000001,
     ASN_NOT_ENOUGH_DATA: 0x80000002,
@@ -10397,6 +10416,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const LDSParsingNotificationCodes = {
+    UNKNOWN: -1,
     ASN_CERTIFICATE_INCORRECT_VERSION: 0x90000001,
     ASN_CERTIFICATE_NON_MATCHING_SIGNATURE_ALGORITHM: 0x90000002,
     ASN_CERTIFICATE_INCORRECT_TIME_CODING: 0x90000003,
@@ -10855,6 +10875,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const FieldType = {
+  UNKNOWN: -1,
   DOCUMENT_CLASS_CODE: 0,
   ISSUING_STATE_CODE: 1,
   DOCUMENT_NUMBER: 2,
@@ -11297,8 +11318,8 @@ const FieldType = {
   DL_CLASSCODE_J_FROM: 487,
   DL_CLASSCODE_J_TO: 488,
   DL_CLASSCODE_J_NOTES: 489,
-  DL_CLASSCODE_LK_FROM: 490,
-  DL_CLASSCODE_LK_TO: 491,
+  DL_CLASSCODE_LC_FROM: 490,
+  DL_CLASSCODE_LC_TO: 491,
   DLC_LASSCODE_LC_NOTES: 492,
   BANKCARDNUMBER: 493,
   BANKCARDVALIDTHRU: 494,
@@ -11521,7 +11542,7 @@ const FieldType = {
 }
 
 FieldType.getTranslation = async function (value) {
-  return await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("getTranslation", ["FieldType", value]);
+  return await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("getTranslation", ["VisualFieldType", value]);
 }
 
 
@@ -11602,6 +11623,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   GraphicFieldType: () => (/* binding */ GraphicFieldType)
 /* harmony export */ });
 const GraphicFieldType = {
+    UNKNOWN: -1,
     PORTRAIT: 201,
     FINGERPR: 202,
     EYE: 203,
@@ -11685,6 +11707,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const LCID = {
+    UNKNOWN: -1,
     LATIN: 0,
     ABKHAZIAN_CYRILLIC: 10011,
     AFRIKAANS: 1078,
@@ -11871,6 +11894,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   Lights: () => (/* binding */ Lights)
 /* harmony export */ });
 const Lights = {
+    UNKNOWN: -1,
     NONE: 0,
     UV: 128,
     WHITE_FULL: 6,
@@ -12534,6 +12558,7 @@ class PKDCertificate {
 }
 
 const PKDResourceType = {
+    UNKNOWN: -1,
     CERTIFICATE_PA: 0,
     CERTIFICATE_TA: 1,
     LDIF: 2,
@@ -12590,122 +12615,122 @@ const RFIDErrorCodes = {
     UNDEFINED: 0,
     NO_ERROR: 1,
     ALREADY_DONE: 2,
-    FAILED: -1,
-    NO_CHIP_DETECTED: -2147418111,
-    NOT_AVAILABLE: -2147418110,
-    INVALID_PARAMETER: -2147418108,
-    NOT_INITIALIZED: -2147418107,
-    NOT_ENOUGH_MEMORY: -2147418106,
-    INVALID_DIRECTORY: -2147418104,
-    UNKNOWN_COMMAND: -2147418103,
-    FILE_IO_ERROR: -2147418102,
-    BUSY: -2147418101,
-    OLD_FIRMWARE: -2147418100,
-    PCSC_FAILED: -2147352576,
-    PCSC_READER_NOT_AVAILABLE: -2147352575,
-    PCSC_CANT_CONNECT_CARD: -2147352574,
-    PCSC_CARD_IS_NOT_CONNECTED: -2147352573,
-    PCSC_OPERATION_CANCELLED: -2147352572,
-    PCSC_CARD_IS_BUSY: -2147352571,
-    PCSC_FAILED_SCARD: -2147352570,
-    PCSC_EXT_LE_FAILED: -2147352560,
-    LAYER6_SECURITY_MANAGER: -2046820352,
-    LAYER6_APP_SELECTION_FAILURE: -2046820351,
-    LAYER6_MUTUAL_AUTH_MAC_FAIL: -2046819840,
-    LAYER6_MUTUAL_AUTH_ENC_FAIL: -2046819839,
-    LAYER6_MUTUAL_AUTH_FAILURE: -2046819838,
-    LAYER6_MUTUAL_AUTH_FAILURE_DATA: -2046819837,
-    LAYER6_SM_DO_8E_MISSING: -2046819584,
-    LAYER6_SM_DO_87_MISSING: -2046819583,
-    LAYER6_SM_DO_99_MISSING: -2046819582,
-    LAYER6_SM_MAC_INCORRECT: -2046819581,
-    LAYER6_SM_DO_87_INCORRECT: -2046819580,
-    LAYER6_NON_TLV_RESPONSE_DATA: -2046819328,
-    LAYER6_WRONG_RND_ICC_LENGTH: -2046819327,
-    LAYER6_INT_AUTH_FAILURE: -2046819326,
-    LAYER6_MSE_SET_KAT_FAILURE: -2046819325,
-    LAYER6_MSE_SET_DST_FAILURE: -2046819324,
-    LAYER6_PSO_CERTIFICATE_FAILURE: -2046819323,
-    LAYER6_MSE_SET_AT_FAILURE: -2046819322,
-    LAYER6_GET_CHALLENGE_FAILURE: -2046819321,
-    LAYER6_EXT_AUTH_FAILURE: -2046819320,
-    LAYER6_GENERAL_AUTH_FAILURE: -2046819319,
-    LAYER6_FILE_NOT_FOUND: -2147456638,
-    LAYER6_FILE_EOF1: -2147458142,
-    LAYER6_WRONG_PARAMS: -2147456256,
-    LAYER6_INCORRECT_PARAMS: -2147456640,
-    LAYER6_NO_REFERENCE_DATA: -2147456632,
-    LAYER6_PWD_SUSPEND: -2147458143,
-    LAYER6_PWD_BLOCKED: -2147458144,
-    LAYER6_PWD_DEACTIVATED: -2147458141,
-    LAYER6_PWD_BLOCKED2: -2147457437,
-    LAYER6_PWD_DEACTIVATED2: -2147457436,
-    LAYER6_PWD_SUSPEND2: -2147457435,
-    LAYER6_PWD_FAILED: -2146380864,
-    NOT_PERFORMED: -2100080640,
-    SESSION_IS_CLOSED: -2100080639,
-    SESSION_TERMINAL_UNSUPPORTED_OPERATION: -2100080638,
-    SESSION_TERMINAL_TYPE_UNKNOWN: -2100080624,
-    SESSION_TERMINAL_TYPE_BAD_CERTIFICATE: -2100080623,
-    SESSION_TERMINAL_TYPE_NOT_SET: -2100080622,
-    SESSION_PROCEDURE_TYPE_UNKNOWN: -2100080621,
-    Session_Procedure_Type_Unsupported: -2100080620,
-    SESSION_PROCEDURE_TYPE_NOT_SET: -2100080619,
-    SESSION_ACCESS_KEY_UNKNOWN_TYPE: -2100080618,
-    SESSION_ACCESS_KEY_UNSUPPORTED_SM_TYPE: -2100080617,
-    SESSION_ACCESS_KEY_INCORRECT_SM_TYPE: -2100080616,
-    SESSION_ACCESS_KEY_RESTRICTED: -2100080615,
-    SESSION_ACCESS_KEY_INCORRECT_DATA: -2100080614,
-    SESSION_ACCESS_KEY_NOT_SET: -2100080613,
-    SESSION_PWD_MANAGEMENT_NOT_AUTHORIZED: -2100080612,
-    SESSION_ACCESS_CONTROL_UNKNOWN_TYPE: -2100080608,
-    SESSION_ACCESS_CONTROL_REQUIRES_SM: -2100080607,
-    SESSION_ACCESS_CONTROL_REQUIRES_PACE: -2100080606,
-    SESSION_ACCESS_CONTROL_REQUIRES_CA_KEYS: -2100080605,
-    SESSION_ACCESS_CONTROL_REQUIRES_TA: -2100080604,
-    SESSION_ACCESS_CONTROL_REQUIRES_CA: -2100080603,
-    SESSION_ACCESS_CONTROL_INCORRECT_OPTION_CA: -2100080602,
-    SESSION_ACCESS_CONTROL_CA_FAILED: -2100080601,
-    SESSION_ACCESS_CONTROL_TA_FAILED: -2100080600,
-    SESSION_ACCESS_CONTROL_AA_FAILED: -2100080599,
-    SESSION_ACCESS_CONTROL_RI_FAILED: -2100080598,
-    SESSION_PA_SIGNATURE_CHECK_FAILED: -2100080592,
-    SESSION_PA_HASH_CHECK_FAILED: -2100080591,
-    SESSION_INVALID_AUX_DATA_DATE_OF_EXPIRY: -2100080576,
-    SESSION_INVALID_AUX_DATA_DATE_OF_BIRTH: -2100080575,
-    SESSION_INVALID_AUX_DATA_COMMUNITY_ID: -2100080574,
-    SESSION_E_SIGN_REQUIRES_APP_SELECTION: -2100080560,
-    SESSION_E_SIGN_PIN_NOT_SET: -2100080559,
-    SESSION_E_SIGN_PIN_NOT_VERIFIED: -2100080558,
-    SESSION_INCORRECT_DATA: -2100080544,
-    SESSION_FILE_NOT_ENOUGH_DATA: -2099949568,
-    SESSION_FILE_INCORRECT_DATA: -2099884032,
-    SESSION_FILE_UNEXPECTED_DATA: -2099818496,
-    SESSION_FILE_CONTENTS_UNEXPECTED_DATA: -2099752960,
-    SESSION_FILE_WRONG_TAG: -2099687424,
-    SESSION_FILE_CANT_USE_DATA: -2099621888,
-    SESSION_FILE_CANT_READ_DATA: -2099556352,
-    SESSION_FILE_ACCESS_DENIED: -2099490816,
-    LAYER34_NO_ERROR: -2080374784,
-    LAYER34_TIME_OUT: -2080309248,
-    LAYER34_COLLISION: -2080243712,
-    LAYER34_CRC: -2080178176,
-    LAYER34_DATA_INTEGRITY: -2080112640,
-    LAYER34_DATA_LENGTH: -2080047104,
-    Layer34_RFU: -2079981568,
-    LAYER34_COLLISION_TOO_MANY: -2079916032,
-    LAYER34_PROTOCOL_B: -2079850496,
-    LAYER34_DATA_CONTENTS: -2079784960,
-    LAYER34_PROTOCOL: -2079719424,
-    LAYER34_GLOBAL_TIME_OUT: -2079653888,
-    LAYER34_MIFARE_AUTH: -2079588352,
-    LAYER34_SAM_ERROR: -2079522816,
-    LAYER34_SAM_COLLISION: -2079457280,
-    LAYER34_SAM_ACKNOWLEDGE: -2079391744
+    FAILED: 0xffffffff,
+    NO_CHIP_DETECTED: 0x80010001,
+    NOT_AVAILABLE: 0x80010002,
+    INVALID_PARAMETER: 0x80010004,
+    NOT_INITIALIZED: 0x80010005,
+    NOT_ENOUGH_MEMORY: 0x80010006,
+    INVALID_DIRECTORY: 0x80010008,
+    UNKNOWN_COMMAND: 0x80010009,
+    FILE_IO_ERROR: 0x8001000A,
+    BUSY: 0x8001000B,
+    OLD_FIRMWARE: 0x8001000C,
+    PCSC_FAILED: 0x80020000,
+    PCSC_READER_NOT_AVAILABLE: 0x80020001,
+    PCSC_CANT_CONNECT_CARD: 0x80020002,
+    PCSC_CARD_IS_NOT_CONNECTED: 0x80020003,
+    PCSC_OPERATION_CANCELLED: 0x80020004,
+    PCSC_CARD_IS_BUSY: 0x80020005,
+    PCSC_FAILED_SCARD: 0x80020006,
+    PCSC_EXT_LE_FAILED: 0x80020010,
+    LAYER6_SECURITY_MANAGER: 0x86000000,
+    LAYER6_APP_SELECTION_FAILURE: 0x86000001,
+    LAYER6_MUTUAL_AUTH_MAC_FAIL: 0x86000100,
+    LAYER6_MUTUAL_AUTH_ENC_FAIL: 0x86000101,
+    LAYER6_MUTUAL_AUTH_FAILURE: 0x86000102,
+    LAYER6_MUTUAL_AUTH_FAILURE_DATA: 0x86000103,
+    LAYER6_SM_DO_8E_MISSING: 0x86000200,
+    LAYER6_SM_DO_87_MISSING: 0x86000201,
+    LAYER6_SM_DO_99_MISSING: 0x86000202,
+    LAYER6_SM_MAC_INCORRECT: 0x86000203,
+    LAYER6_SM_DO_87_INCORRECT: 0x86000204,
+    LAYER6_NON_TLV_RESPONSE_DATA: 0x86000300,
+    LAYER6_WRONG_RND_ICC_LENGTH: 0x86000301,
+    LAYER6_INT_AUTH_FAILURE: 0x86000302,
+    LAYER6_MSE_SET_KAT_FAILURE: 0x86000303,
+    LAYER6_MSE_SET_DST_FAILURE: 0x86000304,
+    LAYER6_PSO_CERTIFICATE_FAILURE: 0x86000305,
+    LAYER6_MSE_SET_AT_FAILURE: 0x86000306,
+    LAYER6_GET_CHALLENGE_FAILURE: 0x86000307,
+    LAYER6_EXT_AUTH_FAILURE: 0x86000308,
+    LAYER6_GENERAL_AUTH_FAILURE: 0x86000309,
+    LAYER6_FILE_NOT_FOUND: 0x80006A82,
+    LAYER6_FILE_EOF1: 0x80006282,
+    LAYER6_WRONG_PARAMS: 0x80006B00,
+    LAYER6_INCORRECT_PARAMS: 0x80006A80,
+    LAYER6_NO_REFERENCE_DATA: 0x80006A88,
+    LAYER6_PWD_SUSPEND: 0x800063C1,
+    LAYER6_PWD_BLOCKED: 0x800063C0,
+    LAYER6_PWD_DEACTIVATED: 0x80006283,
+    LAYER6_PWD_BLOCKED2: 0x80006983,
+    LAYER6_PWD_DEACTIVATED2: 0x80006984,
+    LAYER6_PWD_SUSPEND2: 0x80006985,
+    LAYER6_PWD_FAILED: 0x801063C0,
+    NOT_PERFORMED: 0x83000000,
+    SESSION_IS_CLOSED: 0x83000001,
+    SESSION_TERMINAL_UNSUPPORTED_OPERATION: 0x83000002,
+    SESSION_TERMINAL_TYPE_UNKNOWN: 0x83000010,
+    SESSION_TERMINAL_TYPE_BAD_CERTIFICATE: 0x83000011,
+    SESSION_TERMINAL_TYPE_NOT_SET: 0x83000012,
+    SESSION_PROCEDURE_TYPE_UNKNOWN: 0x83000013,
+    Session_Procedure_Type_Unsupported: 0x83000014,
+    SESSION_PROCEDURE_TYPE_NOT_SET: 0x83000015,
+    SESSION_ACCESS_KEY_UNKNOWN_TYPE: 0x83000016,
+    SESSION_ACCESS_KEY_UNSUPPORTED_SM_TYPE: 0x83000017,
+    SESSION_ACCESS_KEY_INCORRECT_SM_TYPE: 0x83000018,
+    SESSION_ACCESS_KEY_RESTRICTED: 0x83000019,
+    SESSION_ACCESS_KEY_INCORRECT_DATA: 0x8300001A,
+    SESSION_ACCESS_KEY_NOT_SET: 0x8300001B,
+    SESSION_PWD_MANAGEMENT_NOT_AUTHORIZED: 0x8300001C,
+    SESSION_ACCESS_CONTROL_UNKNOWN_TYPE: 0x83000020,
+    SESSION_ACCESS_CONTROL_REQUIRES_SM: 0x83000021,
+    SESSION_ACCESS_CONTROL_REQUIRES_PACE: 0x83000022,
+    SESSION_ACCESS_CONTROL_REQUIRES_CA_KEYS: 0x83000023,
+    SESSION_ACCESS_CONTROL_REQUIRES_TA: 0x83000024,
+    SESSION_ACCESS_CONTROL_REQUIRES_CA: 0x83000025,
+    SESSION_ACCESS_CONTROL_INCORRECT_OPTION_CA: 0x83000026,
+    SESSION_ACCESS_CONTROL_CA_FAILED: 0x83000027,
+    SESSION_ACCESS_CONTROL_TA_FAILED: 0x83000028,
+    SESSION_ACCESS_CONTROL_AA_FAILED: 0x83000029,
+    SESSION_ACCESS_CONTROL_RI_FAILED: 0x8300002A,
+    SESSION_PA_SIGNATURE_CHECK_FAILED: 0x83000030,
+    SESSION_PA_HASH_CHECK_FAILED: 0x83000031,
+    SESSION_INVALID_AUX_DATA_DATE_OF_EXPIRY: 0x83000040,
+    SESSION_INVALID_AUX_DATA_DATE_OF_BIRTH: 0x83000041,
+    SESSION_INVALID_AUX_DATA_COMMUNITY_ID: 0x83000042,
+    SESSION_E_SIGN_REQUIRES_APP_SELECTION: 0x83000050,
+    SESSION_E_SIGN_PIN_NOT_SET: 0x83000051,
+    SESSION_E_SIGN_PIN_NOT_VERIFIED: 0x83000052,
+    SESSION_INCORRECT_DATA: 0x83000060,
+    SESSION_FILE_NOT_ENOUGH_DATA: 0x83010000,
+    SESSION_FILE_INCORRECT_DATA: 0x83020000,
+    SESSION_FILE_UNEXPECTED_DATA: 0x83030000,
+    SESSION_FILE_CONTENTS_UNEXPECTED_DATA: 0x83040000,
+    SESSION_FILE_WRONG_TAG: 0x83050000,
+    SESSION_FILE_CANT_USE_DATA: 0x83060000,
+    SESSION_FILE_CANT_READ_DATA: 0x83070000,
+    SESSION_FILE_ACCESS_DENIED: 0x83080000,
+    LAYER34_NO_ERROR: 0x84000000,
+    LAYER34_TIME_OUT: 0x84010000,
+    LAYER34_COLLISION: 0x84020000,
+    LAYER34_CRC: 0x84030000,
+    LAYER34_DATA_INTEGRITY: 0x84040000,
+    LAYER34_DATA_LENGTH: 0x84050000,
+    Layer34_RFU: 0x84060000,
+    LAYER34_COLLISION_TOO_MANY: 0x84070000,
+    LAYER34_PROTOCOL_B: 0x84080000,
+    LAYER34_DATA_CONTENTS: 0x84090000,
+    LAYER34_PROTOCOL: 0x840A0000,
+    LAYER34_GLOBAL_TIME_OUT: 0x840B0000,
+    LAYER34_MIFARE_AUTH: 0x840C0000,
+    LAYER34_SAM_ERROR: 0x840D0000,
+    LAYER34_SAM_COLLISION: 0x840E0000,
+    LAYER34_SAM_ACKNOWLEDGE: 0x840F0000
 }
 
 RFIDErrorCodes.getTranslation = async function (value) {
-    return await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("getTranslation", ["RFIDErrorCodes", value]);
+    return await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("getTranslation", ["RFIDErrorCodes", value >>> 0]);
 }
 
 
@@ -12754,6 +12779,7 @@ class RFIDNotification {
 }
 
 const RFIDNotificationCodes = {
+    UNKNOWN: -1,
     ERROR: 65536,
     DOCUMENT_READY: 65537,
     READ_PROTOCOL4: 65539,
