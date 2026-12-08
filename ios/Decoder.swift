@@ -333,7 +333,7 @@ public extension DocReader.DocumentRequestMDL {
         let docType = it["docType"] as! String
         if docType == "org.iso.18013.5.1.mDL" { return DocReader.DocumentRequest18013MDL.decode2(it) }
         let result = DocReader.DocumentRequestMDL(docType: docType)
-        result.setValue((it["namespaces"] as? [Any])?.compactMap(DocReader.NameSpaceMDL.decode) ?? [], forKey: "nameSpaces")
+        (it["namespaces"] as? [Any])?.compactMap(DocReader.NameSpaceMDL.decode).forEach(result.addNameSpace)
         return result
     }
     func encode() -> [String: Any?] {
@@ -350,9 +350,7 @@ public extension DocReader.DocumentRequest18013MDL {
         guard let it = it as? [String: Any] else { return nil }
         let result = Self()
         if let prop = it["docType"] { result.setValue(prop, forKey: "docType") }
-        if let prop = it["namespaces"] as? [Any] {
-            result.setValue(prop.compactMap(DocReader.NameSpaceMDL.decode), forKey: "nameSpaces")
-        }
+        (it["namespaces"] as? [Any])?.compactMap(DocReader.NameSpaceMDL.decode).forEach(result.addNameSpace)
         if let prop = it["familyName"] { result.familyName = eMDLIntentToRetain(rawValue: prop as! Int)! }
         if let prop = it["givenName"] { result.givenName = eMDLIntentToRetain(rawValue: prop as! Int)! }
         if let prop = it["birthDate"] { result.birthDate = eMDLIntentToRetain(rawValue: prop as! Int)! }
