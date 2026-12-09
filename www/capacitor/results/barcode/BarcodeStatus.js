@@ -1,5 +1,4 @@
 export const BarcodeStatus = {
-    UNKNOWN: -1,
     NO_ERR: 0,
     INVALID_RESULT: 140,
     NULL_PTR_ERR: -6001,

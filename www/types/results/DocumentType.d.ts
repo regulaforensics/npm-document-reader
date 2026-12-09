@@ -30,497 +30,496 @@ export declare class DocumentType {
 
 /** Defining the geometric format of documents in accordance with ISO / IEC 7810. */
 export declare enum DocFormat {
-    UNKNOWN,
     /** ID1 document format. */
-    ID1,
+    ID1 = 0,
     /** ID2 document format. */
-    ID2,
+    ID2 = 1,
     /** ID3 document format. */
-    ID3,
+    ID3 = 2,
     /** Undefined document format. */
-    NON,
+    NON = 3,
     /** A4 document format. */
-    A4,
+    A4 = 4,
     /** ID3 double document format. */
-    ID3_x2,
+    ID3_x2 = 5,
     /** ID2 Turkey document format. */
-    ID2_TURKEY,
+    ID2_TURKEY = 6,
     /** ID1 format document rotated 90 degrees. */
-    ID1_90,
+    ID1_90 = 10,
     /** ID1 format document rotated 180 degrees. */
-    ID1_180,
+    ID1_180 = 11,
     /** ID1 format document rotated 270 degrees. */
-    ID1_270,
+    ID1_270 = 12,
     /** ID2 format document rotated 180 degrees. */
-    ID2_180,
+    ID2_180 = 13,
     /** ID3 format document rotated 180 degrees. */
-    ID3_180,
+    ID3_180 = 14,
     /** Arbitrary format. */
-    CUSTOM,
+    CUSTOM = 1000,
     /** Photo format. */
-    PHOTO,
+    PHOTO = 1001,
     /**
      * Flexible format. Standard formats can be resized during cropping, depending
      * on various factors: light, background etc.
      */
-    FLEXIBLE
+    FLEXIBLE = 1002
 }
 
 export declare enum DocType {
     /** An unknown document type. */
-    NotDefined,
+    NotDefined = 0,
     /** Passport. */
-    Passport,
+    Passport = 11,
     /** Identity Card. */
-    IdentityCard,
+    IdentityCard = 12,
     /** Diplomatic Passport. */
-    DiplomaticPassport,
+    DiplomaticPassport = 13,
     /** Service Passport. */
-    ServicePassport,
+    ServicePassport = 14,
     /** Seaman's Identity Document. */
-    SeamanIdentityDocument,
+    SeamanIdentityDocument = 15,
     /** Identity Card for Residence. */
-    IdentityCardForResidence,
+    IdentityCardForResidence = 16,
     /** Travel Document. */
-    TravelDocument,
+    TravelDocument = 17,
     /** Other. */
-    Other,
+    Other = 99,
     /** Visa ID-2. */
-    VisaID2,
+    VisaID2 = 29,
     /** Visa ID-3. */
-    VisaID3,
+    VisaID3 = 30,
     /** National Identity Card. */
-    NationalIdentityCard,
+    NationalIdentityCard = 20,
     /** Social Identity Card. */
-    SocialIdentityCard,
+    SocialIdentityCard = 21,
     /** Alien's Identity Card. */
-    AliensIdentityCard,
+    AliensIdentityCard = 22,
     /** Privileged Identity Card. */
-    PrivilegedIdentityCard,
+    PrivilegedIdentityCard = 23,
     /** Residence Permit Identity Card. */
-    ResidencePermitIdentityCard,
+    ResidencePermitIdentityCard = 24,
     /** Origin Card. */
-    OriginCard,
+    OriginCard = 25,
     /** Emergency Passport. */
-    EmergencyPassport,
+    EmergencyPassport = 26,
     /** Alien's Passport. */
-    AliensPassport,
+    AliensPassport = 27,
     /** Alternative Identity Card. */
-    AlternativeIdentityCard,
+    AlternativeIdentityCard = 28,
     /** Authorization Card. */
-    AuthorizationCard,
+    AuthorizationCard = 32,
     /** Beginner Permit. */
-    BeginnerPermit,
+    BeginnerPermit = 33,
     /** Border Crossing Card. */
-    BorderCrossingCard,
+    BorderCrossingCard = 34,
     /** Chauffeur License. */
-    ChauffeurLicense,
+    ChauffeurLicense = 35,
     /** Chauffeur License under 18. */
-    ChauffeurLicenseUnder18,
+    ChauffeurLicenseUnder18 = 36,
     /** Chauffeur License under 21. */
-    ChauffeurLicenseUnder21,
+    ChauffeurLicenseUnder21 = 37,
     /** Commercial Driving License. */
-    CommercialDrivingLicense,
+    CommercialDrivingLicense = 38,
     /** Commercial Driving License Instructional Permit. */
-    CommercialDrivingLicenseInstructionalPermit,
+    CommercialDrivingLicenseInstructionalPermit = 39,
     /** Commercial Driving License under 18. */
-    CommercialDrivingLicenseUnder18,
+    CommercialDrivingLicenseUnder18 = 40,
     /** Commercial Driving License under 21. */
-    CommercialDrivingLicenseUnder21,
+    CommercialDrivingLicenseUnder21 = 41,
     /** Commercial Indtuction Permit. */
-    CommercialInstructionPermit,
+    CommercialInstructionPermit = 42,
     /** Commercial New Permit. */
-    CommercialNewPermit,
+    CommercialNewPermit = 43,
     /** Concealed Carry License. */
-    ConcealedCarryLicense,
+    ConcealedCarryLicense = 44,
     /** Concealed Firearm Permit. */
-    ConcealedFirearmPermit,
+    ConcealedFirearmPermit = 45,
     /** Conditional Driving License. */
-    ConditionalDrivingLicense,
+    ConditionalDrivingLicense = 46,
     /** Department of Veterans Affairs Identity Card. */
-    DepartmentOfVeteransAffairsIdentityCard,
+    DepartmentOfVeteransAffairsIdentityCard = 47,
     /** Diplomatic Driving License. */
-    DiplomaticDrivingLicense,
+    DiplomaticDrivingLicense = 48,
     /** Driving License. */
-    DrivingLicense,
+    DrivingLicense = 49,
     /** Driving License Instructional Permit. */
-    DrivingLicenseInstructionalPermit,
+    DrivingLicenseInstructionalPermit = 50,
     /** Driving License Instructional Permit under 18. */
-    DrivingLicenseInstructionalPermitUnder18,
+    DrivingLicenseInstructionalPermitUnder18 = 51,
     /** Driving License Instructional Permit under 21. */
-    DrivingLicenseInstructionalPermitUnder21,
+    DrivingLicenseInstructionalPermitUnder21 = 52,
     /** Driving License Learners Permit. */
-    DrivingLicenseLearnersPermit,
+    DrivingLicenseLearnersPermit = 53,
     /** Driving License Learners Permit under 18. */
-    DrivingLicenseLearnersPermitUnder18,
+    DrivingLicenseLearnersPermitUnder18 = 54,
     /** Driving License Learners Permit under 21. */
-    DrivingLicenseLearnersPermitUnder21,
+    DrivingLicenseLearnersPermitUnder21 = 55,
     /** Driving License Novice. */
-    DrivingLicenseNovice,
+    DrivingLicenseNovice = 56,
     /** Driving License Novice under 18. */
-    DrivingLicenseNoviceUnder18,
+    DrivingLicenseNoviceUnder18 = 57,
     /** Driving License Novice under 21. */
-    DrivingLicenseNoviceUnder21,
+    DrivingLicenseNoviceUnder21 = 58,
     /** Driving License Registered Offender. */
-    DrivingLicenseRegisteredOffender,
+    DrivingLicenseRegisteredOffender = 59,
     /** Driving License Redticted under 18. */
-    DrivingLicenseRestrictedUnder18,
+    DrivingLicenseRestrictedUnder18 = 60,
     /** Driving License Redticted under 21. */
-    DrivingLicenseRestrictedUnder21,
+    DrivingLicenseRestrictedUnder21 = 61,
     /** Driving License Temporary Visitor. */
-    DrivingLicenseTemporaryVisitor,
+    DrivingLicenseTemporaryVisitor = 62,
     /** Driving License Temporary Visitor under 18. */
-    DrivingLicenseTemporaryVisitorUnder18,
+    DrivingLicenseTemporaryVisitorUnder18 = 63,
     /** Driving License Temporary Visitor under 21. */
-    DrivingLicenseTemporaryVisitorUnder21,
+    DrivingLicenseTemporaryVisitorUnder21 = 64,
     /** Driving License under 18. */
-    DrivingLicenseUnder18,
+    DrivingLicenseUnder18 = 65,
     /** Driving License under 21. */
-    DrivingLicenseUnder21,
+    DrivingLicenseUnder21 = 66,
     /** Employment Driving Permit. */
-    EmploymentDrivingPermit,
+    EmploymentDrivingPermit = 67,
     /** Enhanced Chauffeur License. */
-    EnhancedChauffeurLicense,
+    EnhancedChauffeurLicense = 68,
     /** Enhanced Chauffeur License under 18. */
-    EnhancedChauffeurLicenseUnder18,
+    EnhancedChauffeurLicenseUnder18 = 69,
     /** Enhanced Chauffeur License under 21. */
-    EnhancedChauffeurLicenseUnder21,
+    EnhancedChauffeurLicenseUnder21 = 70,
     /** Enhanced Commercial Driving License. */
-    EnhancedCommercialDrivingLicense,
+    EnhancedCommercialDrivingLicense = 71,
     /** Enhanced Driving License. */
-    EnhancedDrivingLicense,
+    EnhancedDrivingLicense = 72,
     /** Enhanced Driving License under 18. */
-    EnhancedDrivingLicenseUnder18,
+    EnhancedDrivingLicenseUnder18 = 73,
     /** Enhanced Driving License under 21. */
-    EnhancedDrivingLicenseUnder21,
+    EnhancedDrivingLicenseUnder21 = 74,
     /** Enhanced Identity Card. */
-    EnhancedIdentityCard,
+    EnhancedIdentityCard = 75,
     /** Enhanced Identity Card under 18. */
-    EnhancedIdentityCardUnder18,
+    EnhancedIdentityCardUnder18 = 76,
     /** Enhanced Identity Card under 21. */
-    EnhancedIdentityCardUnder21,
+    EnhancedIdentityCardUnder21 = 77,
     /** Enhanced Operators License. */
-    EnhancedOperatorsLicense,
+    EnhancedOperatorsLicense = 78,
     /** Firearms Permit. */
-    FirearmsPermit,
+    FirearmsPermit = 79,
     /** Full Provisional License. */
-    FullProvisionalLicense,
+    FullProvisionalLicense = 80,
     /** Full Provisional License under 18. */
-    FullProvisionalLicenseUnder18,
+    FullProvisionalLicenseUnder18 = 81,
     /** Full Provisional License under 21. */
-    FullProvisionalLicenseUnder21,
+    FullProvisionalLicenseUnder21 = 82,
     /** Geneva Conventions Identity Card. */
-    GenevaConventionsIdentityCard,
+    GenevaConventionsIdentityCard = 83,
     /** Graduated Driving License under 18. */
-    GraduatedDrivingLicenseUnder18,
+    GraduatedDrivingLicenseUnder18 = 84,
     /** Graduated Driving License under 21. */
-    GraduatedDrivingLicenseUnder21,
+    GraduatedDrivingLicenseUnder21 = 85,
     /** Graduated Indtuction Permit under 18. */
-    GraduatedInstructionPermitUnder18,
+    GraduatedInstructionPermitUnder18 = 86,
     /** Graduated Indtuction Permit under 21. */
-    GraduatedInstructionPermitUnder21,
+    GraduatedInstructionPermitUnder21 = 87,
     /** Graduated License under 18. */
-    GraduatedLicenseUnder18,
+    GraduatedLicenseUnder18 = 88,
     /** Graduated License under 21. */
-    GraduatedLicenseUnder21,
+    GraduatedLicenseUnder21 = 89,
     /** Handgun Carry Permit. */
-    HandgunCarryPermit,
+    HandgunCarryPermit = 90,
     /** Identity and Privilege Card. */
-    IdentityAndPrivilegeCard,
+    IdentityAndPrivilegeCard = 91,
     /** Identity Card Mobility Impaired. */
-    IdentityCardMobilityImpaired,
+    IdentityCardMobilityImpaired = 92,
     /** Identity Card Registered Offender. */
-    IdentityCardRegisteredOffender,
+    IdentityCardRegisteredOffender = 93,
     /** Identity Card Temporary Visitor. */
-    IdentityCaremporaryVisitor,
+    IdentityCaremporaryVisitor = 94,
     /** Identity Card Temporary Visitor under 18. */
-    IdentityCaremporaryVisitorUnder18,
+    IdentityCaremporaryVisitorUnder18 = 95,
     /** Identity Card Temporary Visitor under 21. */
-    IdentityCaremporaryVisitorUnder21,
+    IdentityCaremporaryVisitorUnder21 = 96,
     /** Identity Card under 18. */
-    IdentityCardUnder18,
+    IdentityCardUnder18 = 97,
     /** Identity Card under 21. */
-    IdentityCardUnder21,
+    IdentityCardUnder21 = 98,
     /** Ignition Interlock Permit. */
-    IgnitionInterlockPermit,
+    IgnitionInterlockPermit = 100,
     /** Immigrant Visa. */
-    ImmigrantVisa,
+    ImmigrantVisa = 101,
     /** Indtuction Permit. */
-    InstructionPermit,
+    InstructionPermit = 102,
     /** Indtuction Permit under 18. */
-    InstructionPermitUnder18,
+    InstructionPermitUnder18 = 103,
     /** Indtuction Permit under 21. */
-    InstructionPermitUnder21,
+    InstructionPermitUnder21 = 104,
     /** Interim Driving License. */
-    InterimDrivingLicense,
+    InterimDrivingLicense = 105,
     /** Interim Identity Card. */
-    InterimIdentityCard,
+    InterimIdentityCard = 106,
     /** Intermediate Driving License. */
-    IntermediateDrivingLicense,
+    IntermediateDrivingLicense = 107,
     /** Intermediate Driving License under 18. */
-    IntermediateDrivingLicenseUnder18,
+    IntermediateDrivingLicenseUnder18 = 108,
     /** Intermediate Driving License under 21. */
-    IntermediateDrivingLicenseUnder21,
+    IntermediateDrivingLicenseUnder21 = 109,
     /** Junior Driving License. */
-    JuniorDrivingLicense,
+    JuniorDrivingLicense = 110,
     /** Learner Instructional Permit. */
-    LearnerInstructionalPermit,
+    LearnerInstructionalPermit = 111,
     /** Learner License. */
-    LearnerLicense,
+    LearnerLicense = 112,
     /** Learner License under 18. */
-    LearnerLicenseUnder18,
+    LearnerLicenseUnder18 = 113,
     /** Learner License under 21. */
-    LearnerLicenseUnder21,
+    LearnerLicenseUnder21 = 114,
     /** Learner Permit. */
-    LearnerPermit,
+    LearnerPermit = 115,
     /** Learner Permit under 18. */
-    LearnerPermitUnder18,
+    LearnerPermitUnder18 = 116,
     /** Learner Permit under 21. */
-    LearnerPermitUnder21,
+    LearnerPermitUnder21 = 117,
     /** Limited License. */
-    LimitedLicense,
+    LimitedLicense = 118,
     /** Limited Permit. */
-    LimitedPermit,
+    LimitedPermit = 119,
     /** Limited Term Driving License. */
-    LimiteermDrivingLicense,
+    LimiteermDrivingLicense = 120,
     /** Limited Term Identity Card. */
-    LimiteermIdentityCard,
+    LimiteermIdentityCard = 121,
     /** Liquor Identity Card. */
-    LiquorIdentityCard,
+    LiquorIdentityCard = 122,
     /** New Permit. */
-    NewPermit,
+    NewPermit = 123,
     /** New Permit under 18. */
-    NewPermitUnder18,
+    NewPermitUnder18 = 124,
     /** New Permit under 21. */
-    NewPermitUnder21,
+    NewPermitUnder21 = 125,
     /** Non-US Citizen Driving License. */
-    NonUsCitizenDrivingLicense,
+    NonUsCitizenDrivingLicense = 126,
     /** Occupational Driving License. */
-    OccupationalDrivingLicense,
+    OccupationalDrivingLicense = 127,
     /** Oneida Tribe of Indians Identity Card. */
-    OneidaTribeOfIndiansIdentityCard,
+    OneidaTribeOfIndiansIdentityCard = 128,
     /** Operator License. */
-    OperatorLicense,
+    OperatorLicense = 129,
     /** Operator License under 18. */
-    OperatorLicenseUnder18,
+    OperatorLicenseUnder18 = 130,
     /** Operator License under 21. */
-    OperatorLicenseUnder21,
+    OperatorLicenseUnder21 = 131,
     /** Permanent Driving License. */
-    PermanentDrivingLicense,
+    PermanentDrivingLicense = 132,
     /** Permit to Re-enter. */
-    PermitToReEnter,
+    PermitToReEnter = 133,
     /** Probationary Auto License. */
-    ProbationaryAutoLicense,
+    ProbationaryAutoLicense = 134,
     /** Probationary Auto License under 18. */
-    ProbationaryDrivingLicenseUnder18,
+    ProbationaryDrivingLicenseUnder18 = 135,
     /** Probationary Auto License under 21. */
-    ProbationaryDrivingLicenseUnder21,
+    ProbationaryDrivingLicenseUnder21 = 136,
     /** Probationary Vehicle Salesperson License. */
-    ProbationaryVehicleSalespersonLicense,
+    ProbationaryVehicleSalespersonLicense = 137,
     /** Provisional Driving License. */
-    ProvisionalDrivingLicense,
+    ProvisionalDrivingLicense = 138,
     /** Provisional Driving License under 18. */
-    ProvisionalDrivingLicenseUnder18,
+    ProvisionalDrivingLicenseUnder18 = 139,
     /** Provisional Driving License under 21. */
-    ProvisionalDrivingLicenseUnder21,
+    ProvisionalDrivingLicenseUnder21 = 140,
     /** Provisional License. */
-    ProvisionalLicense,
+    ProvisionalLicense = 141,
     /** Provisional License under 18. */
-    ProvisionalLicenseUnder18,
+    ProvisionalLicenseUnder18 = 142,
     /** Provisional License under 21. */
-    ProvisionalLicenseUnder21,
+    ProvisionalLicenseUnder21 = 143,
     /** Public Passenger Chauffeur License. */
-    PublicPassengerChauffeurLicense,
+    PublicPassengerChauffeurLicense = 144,
     /** Racing and Gaming Comission Card. */
-    RacingAndGamingComissionCard,
+    RacingAndGamingComissionCard = 145,
     /** Refugee Travel Document. */
-    RefugeeTravelDocument,
+    RefugeeTravelDocument = 146,
     /** Renewal Permit. */
-    RenewalPermit,
+    RenewalPermit = 147,
     /** Restricted Commercial Driving License. */
-    RestrictedCommercialDrivingLicense,
+    RestrictedCommercialDrivingLicense = 148,
     /** Restricted Driving License. */
-    RestrictedDrivingLicense,
+    RestrictedDrivingLicense = 149,
     /** Restricted Permit. */
-    RestrictedPermit,
+    RestrictedPermit = 150,
     /** Seasonal Permit. */
-    SeasonalPermit,
+    SeasonalPermit = 151,
     /** Seasonal Resident Identity Card. */
-    SeasonalResidentIdentityCard,
+    SeasonalResidentIdentityCard = 152,
     /** Senior Citizen Identity Card. */
-    SeniorCitizenIdentityCard,
+    SeniorCitizenIdentityCard = 153,
     /** Sex Offender. */
-    SexOffender,
+    SexOffender = 154,
     /** Social Security Card. */
-    SocialSecurityCard,
+    SocialSecurityCard = 155,
     /** Temporary Driving License. */
-    TemporaryDrivingLicense,
+    TemporaryDrivingLicense = 156,
     /** Temporary Driving License under 18. */
-    TemporaryDrivingLicenseUnder18,
+    TemporaryDrivingLicenseUnder18 = 157,
     /** Temporary Driving License under 21. */
-    TemporaryDrivingLicenseUnder21,
+    TemporaryDrivingLicenseUnder21 = 158,
     /** Temporary Identity Card. */
-    TemporaryIdentityCard,
+    TemporaryIdentityCard = 159,
     /** Temporary Instruction Permit Identity Card. */
-    TemporaryInstructionPermitIdentityCard,
+    TemporaryInstructionPermitIdentityCard = 160,
     /** Temporary Instruction Permit Identity Card under 18. */
-    TemporaryInstructionPermitIdentityCardUnder18,
+    TemporaryInstructionPermitIdentityCardUnder18 = 161,
     /** Temporary Instruction Permit Identity Card under 21. */
-    TemporaryInstructionPermitIdentityCardUnder21,
+    TemporaryInstructionPermitIdentityCardUnder21 = 162,
     /** Temporary Visitor Driving License. */
-    TemporaryVisitorDrivingLicense,
+    TemporaryVisitorDrivingLicense = 163,
     /** Temporary Visitor Driving License under 18. */
-    TemporaryVisitorDrivingLicenseUnder18,
+    TemporaryVisitorDrivingLicenseUnder18 = 164,
     /** Temporary Visitor Driving License under 21. */
-    TemporaryVisitorDrivingLicenseUnder21,
+    TemporaryVisitorDrivingLicenseUnder21 = 165,
     /** Uniformed Services Identity Card. */
-    UniformedServicesIdentityCard,
+    UniformedServicesIdentityCard = 166,
     /** Vehicle Salesperson License. */
-    VehicleSalespersonLicense,
+    VehicleSalespersonLicense = 167,
     /** Worker Identification Credential. */
-    WorkerIdentificationCredential,
+    WorkerIdentificationCredential = 168,
     /** Commercial Driving License Novice. */
-    CommercialDrivingLicenseNovice,
+    CommercialDrivingLicenseNovice = 169,
     /** Commercial Driving License Novice under 18. */
-    CommercialDrivingLicenseNoviceUnder18,
+    CommercialDrivingLicenseNoviceUnder18 = 170,
     /** Commercial Driving License Novice under 21. */
-    CommercialDrivingLicenseNoviceUnder21,
+    CommercialDrivingLicenseNoviceUnder21 = 171,
     /** Passport Card. */
-    PassportCard,
+    PassportCard = 172,
     /** Permanent Resident Card. */
-    PermanentResidentCard,
+    PermanentResidentCard = 173,
     /** Personal Identification Verification. */
-    PersonalIdentificationVerification,
+    PersonalIdentificationVerification = 174,
     /** Temporary Operator License. */
-    TemporaryOperatorLicense,
+    TemporaryOperatorLicense = 175,
     /** Driving License under 19. */
-    DrivingLicenseUnder19,
+    DrivingLicenseUnder19 = 176,
     /** Identity Card under 19. */
-    IdentityCardUnder19,
+    IdentityCardUnder19 = 177,
     /** Visa. */
-    Visa,
+    Visa = 178,
     /** Temporary Passport. */
-    TemporaryPassport,
+    TemporaryPassport = 179,
     /** Voting Card. */
-    VotingCard,
+    VotingCard = 180,
     /** Health Card. */
-    HealthCard,
+    HealthCard = 181,
     /** Certificate of Citizenship. */
-    CertificateOfCitizenship,
+    CertificateOfCitizenship = 182,
     /** Address Card. */
-    AddressCard,
+    AddressCard = 183,
     /** Airport Immigration Card. */
-    AirportImmigrationCard,
+    AirportImmigrationCard = 184,
     /** Alien Regidtation Card. */
-    AlienRegistrationCard,
+    AlienRegistrationCard = 185,
     /** APEH Card. */
-    APEHCard,
+    APEHCard = 186,
     /** Coupon To Driving License. */
-    CouponToDrivingLicense,
+    CouponToDrivingLicense = 187,
     /** Crew Member Certificate. */
-    CrewMemberCertificate,
+    CrewMemberCertificate = 188,
     /** Document for Return. */
-    DocumentForReturn,
+    DocumentForReturn = 189,
     /** E-Card. */
-    ECard,
+    ECard = 190,
     /** Employment Card. */
-    EmploymentCard,
+    EmploymentCard = 191,
     /** HKSAR Immigration Form. */
-    HKSARImmigrationForm,
+    HKSARImmigrationForm = 192,
     /** Immigrant Card. */
-    ImmigrantCard,
+    ImmigrantCard = 193,
     /** Labour Card. */
-    LabourCard,
+    LabourCard = 194,
     /** Laissez Passer. */
-    LaissezPasser,
+    LaissezPasser = 195,
     /** Lawyer Identity Certificate. */
-    LawyerIdentityCertificate,
+    LawyerIdentityCertificate = 196,
     /** License Card. */
-    LicenseCard,
+    LicenseCard = 197,
     /** Passport Stateless. */
-    PassportStateless,
+    PassportStateless = 198,
     /** Passport Child. */
-    PassportChild,
+    PassportChild = 199,
     /** Passport Consular. */
-    PassportConsular,
+    PassportConsular = 200,
     /** Passport Diplomatic Service. */
-    PassportDiplomaticService,
+    PassportDiplomaticService = 201,
     /** Passport Official. */
-    PassportOfficial,
+    PassportOfficial = 202,
     /** Passport Provisional. */
-    PassportProvisional,
+    PassportProvisional = 203,
     /** Passport Special. */
-    PassportSpecial,
+    PassportSpecial = 204,
     /** Permission to the Local Border Traffic. */
-    PermissionToTheLocalBorderTraffic,
+    PermissionToTheLocalBorderTraffic = 205,
     /** Registration Certificate. */
-    RegistrationCertificate,
+    RegistrationCertificate = 206,
     /** SEDESOL Card. */
-    SEDESOLCard,
+    SEDESOLCard = 207,
     /** Social Card. */
-    SocialCard,
+    SocialCard = 208,
     /** TB Card. */
-    TBCard,
+    TBCard = 209,
     /** Vehicle Passport. */
-    VehiclePassport,
+    VehiclePassport = 210,
     /** W Document. */
-    WDocument,
+    WDocument = 211,
     /** Diplomatic Identity Card. */
-    DiplomaticIdentityCard,
+    DiplomaticIdentityCard = 212,
     /** Consular Identity Card. */
-    ConsularIdentityCard,
+    ConsularIdentityCard = 213,
     /** Income Tax Card. */
-    IncomeTaxCard,
+    IncomeTaxCard = 214,
     /** Residence Permit. */
-    ResidencePermit,
+    ResidencePermit = 215,
     /** Document of Identity. */
-    DocumentOfIdentity,
+    DocumentOfIdentity = 216,
     /** Border Crossing Permit. */
-    BorderCrossingPermit,
+    BorderCrossingPermit = 217,
     /** Passport Limited Validity. */
-    PassportLimitedValidity,
+    PassportLimitedValidity = 218,
     /** SIM Card. */
-    SIMCard,
+    SIMCard = 219,
     /** Tax Card. */
-    TaxCard,
+    TaxCard = 220,
     /** Company Card. */
-    CompanyCard,
+    CompanyCard = 221,
     /** Domestic Passport. */
-    DomesticPassport,
+    DomesticPassport = 222,
     /** Identity Certificate. */
-    IdentityCertificate,
+    IdentityCertificate = 223,
     /** Resident Id Card. */
-    ResidentIdCard,
+    ResidentIdCard = 224,
     /** Armed Forces Identity Card. */
-    ArmedForcesIdentityCard,
+    ArmedForcesIdentityCard = 225,
     /** Professional Card. */
-    ProfessionalCard,
+    ProfessionalCard = 226,
     /** Registration Stamp. */
-    RegistrationStamp,
+    RegistrationStamp = 227,
     /** Driver Card. */
-    DriverCard,
+    DriverCard = 228,
     /** Driver Training Certificate. */
-    DriverTrainingCertificate,
+    DriverTrainingCertificate = 229,
     /** Qualification Driving License. */
-    QualificationDrivingLicense,
+    QualificationDrivingLicense = 230,
     /** Membership Card. */
-    MembershipCard,
+    MembershipCard = 231,
     /** Public Vehicle Driver Authority Card. */
-    PublicVehicleDriverAuthorityCard,
+    PublicVehicleDriverAuthorityCard = 232,
     /** Marine License. */
-    MarineLicense,
+    MarineLicense = 233,
     /** Temporary Learner Driving License. */
-    TemporaryLearnerDrivingLicense,
+    TemporaryLearnerDrivingLicense = 234,
     /** Temporary Commercial Driving License. */
-    TemporaryCommercialDrivingLicense,
+    TemporaryCommercialDrivingLicense = 235,
     /** Interim Instructional Permit. */
-    InterimInstructionalPermit,
+    InterimInstructionalPermit = 236,
     /** Certificate of Competency. */
-    CertificateOfCompetency,
+    CertificateOfCompetency = 237,
     /** Certificate of Proficiency. */
-    CertificateOfProficiency,
-    TradeLicense,
-    PassportPage,
-    Invoice,
-    PassengerLocatorForm
+    CertificateOfProficiency = 238,
+    TradeLicense = 239,
+    PassportPage = 240,
+    Invoice = 241,
+    PassengerLocatorForm = 242
 }

@@ -141,13 +141,12 @@ export declare class Results {
 
 /** Enumeration contains identifiers that determine the processing finish status. */
 export declare enum ProcessingFinishedStatus {
-    UNKNOWN,
     /** Processing is not finished. */
-    NOT_READY,
+    NOT_READY = 0,
     /** Processing is finished. */
-    READY,
+    READY = 1,
     /** Processing is finished by timeout. */
-    TIMEOUT
+    TIMEOUT = 2
 }
 
 /**
@@ -157,140 +156,140 @@ export declare enum ProcessingFinishedStatus {
  */
 export declare enum ResultType {
     /** No result. */
-    NONE,
+    NONE = -1,
     /** Stores a graphic image. */
-    EMPTY,
+    EMPTY = 0,
     /** Represented as binary array which contains image of the image graphic file. */
-    RAW_IMAGE,
+    RAW_IMAGE = 1,
     /** Serves for storing text results of MRZ, document filling and bar-codes reading. */
-    FILE_IMAGE,
+    FILE_IMAGE = 2,
     /**
      * Serves for storing and passing to the user application of results of bar-codes
      * areas search on the scanned document page and their.
      */
-    MRZ_OCR_EXTENDED,
+    MRZ_OCR_EXTENDED = 3,
     /**
      * Serves for storing and passing to the user application of results of bar-codes
      * areas search on the scanned document page and their reading in binary non-formatted code.
      */
-    BARCODES,
+    BARCODES = 5,
     /** Serves for storing graphic results of document filling area and bar-codes reading. */
-    GRAPHICS,
+    GRAPHICS = 6,
     /** Serves for storing the information on document MRZ printing quality check results. */
-    MRZ_TEST_QUALITY,
+    MRZ_TEST_QUALITY = 7,
     /**
      * Serves for storing information on candidate documents and passing it to the user
      * application when performing the recognition of the document type.
      */
-    DOCUMENT_TYPES_CANDIDATES,
+    DOCUMENT_TYPES_CANDIDATES = 8,
     /** Contains information on one candidate document when determining the document type. */
-    CHOSEN_DOCUMENT_TYPE_CANDIDATE,
+    CHOSEN_DOCUMENT_TYPE_CANDIDATE = 9,
     /**
      * Not used. Serves for storing the full list of documents stored in the current
      * document database and passing it to the user application.
      */
-    DOCUMENTS_INFO_LIST,
+    DOCUMENTS_INFO_LIST = 10,
     /**
      * Serves for storing the results of comparing the MRZ text data, document filling
      * area data, bar-codes data and data retrieved from RFID-chip memory and passing
      * it to the user application.
      */
-    OCR_LEXICAL_ANALYZE,
+    OCR_LEXICAL_ANALYZE = 15,
     /** Result stores a graphic image without compression. */
-    RAW_UNCROPPED_IMAGE,
+    RAW_UNCROPPED_IMAGE = 16,
     /** Result serves for storing text results of MRZ, document filling and bar-codes reading. */
-    VISUAL_OCR_EXTENDED,
+    VISUAL_OCR_EXTENDED = 17,
     /** Result serves for storing text results of MRZ, document filling and bar-codes reading. */
-    BAR_CODES_TEXT_DATA,
+    BAR_CODES_TEXT_DATA = 18,
     /** Serves for storing graphic results of document filling area and bar-codes reading. */
-    BAR_CODES_IMAGE_DATA,
+    BAR_CODES_IMAGE_DATA = 19,
     /**
      * Serves for storing the result of document authenticity check using
      * the images for different lighting schemes and passing it to the user
      * application.
      */
-    AUTHENTICITY,
+    AUTHENTICITY = 20,
     /** Not used */
-    EXPERT_ANALYZE,
+    EXPERT_ANALYZE = 21,
     /** Not used */
-    OCR_LEXICAL_ANALYZE_EX,
+    OCR_LEXICAL_ANALYZE_EX = 22,
     /** Stores a graphic image in without compression and passing it to the user application. */
-    EOS_IMAGE,
+    EOS_IMAGE = 23,
     /**Stores a graphic image in without compression and passing it to the user application. */
-    BAYER_IMAGE,
+    BAYER_IMAGE = 24,
     /**Represented as binary array which contains array if data erade from magnetic stripe. */
-    MAGNETIC_STRIPE,
+    MAGNETIC_STRIPE = 25,
     /**Serves for storing text results of MRZ, document filling and bar-codes reading. */
-    MAGNETIC_STRIPE_TEXT_DATA,
+    MAGNETIC_STRIPE_TEXT_DATA = 26,
     /**Represented as binary array which contains image of the graphic field image graphic file. */
-    FIELD_FILE_IMAGE,
+    FIELD_FILE_IMAGE = 27,
     /**Serves for storing the result of documents database check. */
-    DATABASE_CHECK,
+    DATABASE_CHECK = 28,
     /**Represented as binary array which contains ISO fingerprint template. */
-    FINGERPRINT_TEMPLATE_ISO,
+    FINGERPRINT_TEMPLATE_ISO = 29,
     /**Used for storing input image quality check results list. */
-    INPUT_IMAGE_QUALITY,
+    INPUT_IMAGE_QUALITY = 30,
     /**
      * Serves for storing the result of document authenticity check using live
      * portrait image.
      */
-    LIVE_PORTRAIT,
+    LIVE_PORTRAIT = 32,
     /** Stores information about operations status. */
-    STATUS,
+    STATUS = 33,
     /** Serves for storing the result of document authenticity check using portrait images. */
-    PORTRAIT_COMPARISON,
+    PORTRAIT_COMPARISON = 34,
     /** Serves for storing the result of document authenticity check using external portait. */
-    EXT_PORTRAIT,
+    EXT_PORTRAIT = 35,
     /** Used for storing text results list. */
-    TEXT,
+    TEXT = 36,
     /** Used for storing images results list. */
-    IMAGES,
+    IMAGES = 37,
     /** Serves to store RFID session as binary data. */
-    INTERNAL_RFID_SESSION,
+    INTERNAL_RFID_SESSION = 48,
     /** Serves to store the encrypted data object. */
-    INTERNAL_ENCRYPTED_RCL,
+    INTERNAL_ENCRYPTED_RCL = 49,
     /** Serves to store the encrypted license key. */
-    INTERNAL_LICENSE,
+    INTERNAL_LICENSE = 50,
     /** Used for storing MRZ position. */
-    MRZ_POSITION,
+    MRZ_POSITION = 61,
     /** Used for storing barcode position. */
-    BARCODE_POSITION,
+    BARCODE_POSITION = 62,
     /** Results in accordance with the BSI TR-03135 standard. */
-    RESULT_TYPE_BSI_XML_V2,
+    RESULT_TYPE_BSI_XML_V2 = 73,
     /** Used for storing document position. */
-    DOCUMENT_POSITION,
+    DOCUMENT_POSITION = 85,
     /** Not used */
-    CUSTOM,
+    CUSTOM = 100,
     /**
      * Servers for storing the data reading results from the RFID-chip in a form
      * of a list of the logically separated data groups.
      */
-    RFID_RAW_DATA,
+    RFID_RAW_DATA = 101,
     /**
      * Servers for storing the results of data reading from the RFID-chip in a form
      * of a list of logically separated text data (text fields).
      */
-    RFID_TEXT_DATA,
+    RFID_TEXT_DATA = 102,
     /**
      * Servers for storing the results of data reading from the RFID- chip in a form
      * of a list of logically separated graphic data (images, graphic fields).
      */
-    RFID_IMAGE_DATA,
+    RFID_IMAGE_DATA = 103,
     /**
      * Servers for storing the data reading results from the RFID-chip in a form
      * of a list of the logically separated data groups.
      */
-    RFID_BINARY_DATA,
+    RFID_BINARY_DATA = 104,
     /**
      * Servers for storing the data reading results in a form of a list of objects
      * of the original binary representation of the graphics in memory of the RFID-chip.
      */
-    RFID_ORIGINAL_GRAPHICS,
+    RFID_ORIGINAL_GRAPHICS = 105,
     /** Digital Travel Credential data. */
-    RFID_DTC_VC,
-    MDL_PARSED_RESPONSE,
-    /** VDSNC. */
-    VDSNC,
+    RFID_DTC_VC = 109,
+    MDL_PARSED_RESPONSE = 121,
+    /** VDS_NC. */
+    VDS_NC = 124,
     /** VDS. */
-    VDS,
+    VDS = 125,
 }

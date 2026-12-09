@@ -1,5 +1,4 @@
 export const Lights = {
-    UNKNOWN: -1,
     NONE: 0,
     UV: 128,
     WHITE_FULL: 6,

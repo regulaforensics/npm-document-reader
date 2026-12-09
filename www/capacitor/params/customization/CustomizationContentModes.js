@@ -39,7 +39,6 @@ export class CustomizationContentModes {
 }
 
 export const ViewContentMode = {
-    UNKNOWN: -1,
     SCALE_TO_FILL: 0,
     SCALE_ASPECT_FIT: 1,
     SCALE_ASPECT_FILL: 2,

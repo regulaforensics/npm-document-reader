@@ -135,7 +135,7 @@ export type TaCertificateCompletion = (keyCAR: string | null, request: PKDCertif
 /**
  * Provided to a user for passing PKDCertificates to the native part of DocumentReader.
  */
-export type PKDCertificateRequest = (certificates?: PKDCertificate[] | null) => void;
+export type PKDCertificateRequest = (certificates?: PKDCertificate[]) => Promise<void>;
 
 /**
  * Callback for receiving RFID request data.
@@ -145,7 +145,7 @@ export type TaSignatureCompletion = (challenge: TAChallenge | null, request: TAS
 /**
  * Provided to a user for passing TASignature to the native part of DocumentReader. Base64 string.
  */
-export type TASignatureRequest = (signature?: string | null) => void;
+export type TASignatureRequest = (signature?: string) => Promise<void>; 
 
 /**
  * Callback for receiving RFID request data.
@@ -155,7 +155,7 @@ export type AAChallengeCompletion = (challenge: string | null, request: AAChalle
 /**
  * Provided to a user for passing AAChallenge to the native part of DocumentReader.
  */
-export type AAChallengeRequest = (challenge?: string | null) => void;
+export type AAChallengeRequest = (challenge?: string | null) => Promise<void>; 
 
 /**
  * Callback for receiving RFID request data.
@@ -165,7 +165,7 @@ export type PACEProtocolCompletion = (protocols: PACEProtocol[], request: PACEPr
 /**
  * Provided to a user for choosing PACEProtocol.
  */
-export type PACEProtocolRequest = (protocol: PACEProtocol) => void;
+export type PACEProtocolRequest = (protocol: PACEProtocol) => Promise<void>;
 
 /**
  * Callback for receiving RFID request data.
@@ -175,4 +175,4 @@ export type CAProtocolCompletion = (protocols: CAProtocol[], request: CAProtocol
 /**
  * Provided to a user for choosing CAProtocol.
  */
-export type CAProtocolRequest = (protocol: CAProtocol) => void;
+export type CAProtocolRequest = (protocol: CAProtocol) => Promise<void>;

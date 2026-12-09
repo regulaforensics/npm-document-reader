@@ -12,11 +12,11 @@ export declare class OnlineProcessingConfig {
 }
 
 export declare enum ImageFormat {
-    PNG,
-    JPG,
+    PNG = 0,
+    JPG = 1,
 }
 
 export declare enum OnlineMode {
-    MANUAL,
-    AUTO,
+    MANUAL = 0,
+    AUTO = 1,
 }

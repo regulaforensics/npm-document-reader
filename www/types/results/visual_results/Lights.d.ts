@@ -3,22 +3,21 @@
  * document reader possibilities, specifying lighting schemes for scanning, etc.
  */
 export declare enum Lights {
-    UNKNOWN,
     /** Light off. */
-    NONE,
+    NONE = 0,
     /** General UV light scheme. */
-    UV,
+    UV = 128,
     /** General white light scheme. */
-    WHITE_FULL,
-    IR,
+    WHITE_FULL = 6,
+    IR = 16777216,
     /** Upper/lower lighters of IR light scheme. */
-    IR_TOP,
+    IR_TOP = 8,
     /** Side lighters of IR light scheme. */
-    IR_SIDE,
+    IR_SIDE = 16,
     /** Upper/lower and side lighters of IR light scheme. */
-    IR_FULL,
+    IR_FULL = 24,
     /** OVD light for hologram visualization. */
-    OVD,
+    OVD = 67108864,
     /** Combined light for {@link WHITE_FULL} and {@link OVD}. */
-    WHITE_FULL_OVD
+    WHITE_FULL_OVD = 67108870
 }

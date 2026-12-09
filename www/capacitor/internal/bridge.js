@@ -84,48 +84,48 @@ export function _setPaCertificateCompletion(completion) {
         var jsonObject = JSON.parse(json)
         var serialNumber = jsonObject["serialNumber"]
         var issuer = PAResourcesIssuer.fromJson(jsonObject["issuer"])
-        return [serialNumber, issuer, certificates => {
-            exec("providePACertificates", [certificates])
+        return [serialNumber, issuer, async certificates => {
+            await exec("providePACertificates", [certificates])
         }]
     })
 }
 
 export function _setTaCertificateCompletion(completion) {
     _setEvent("ta_certificate_completion", completion, data => {
-        return [data, certificates => {
-            exec("provideTACertificates", [certificates])
+        return [data, async certificates => {
+            await exec("provideTACertificates", [certificates])
         }]
     })
 }
 
 export function _setTaSignatureCompletion(completion) {
     _setEvent("ta_signature_completion", completion, json => {
-        return [TAChallenge.fromJson(JSON.parse(json)), signature => {
-            exec("provideTASignature", [signature])
+        return [TAChallenge.fromJson(JSON.parse(json)), async signature => {
+            await exec("provideTASignature", [signature])
         }]
     })
 }
 
 export function _setAAChallengeCompletion(completion) {
     _setEvent("aaChallengeCompletionEvent", completion, json => {
-        return [json, challenge => {
-            exec("provideAAChallenge", [challenge])
+        return [json, async challenge => {
+            await exec("provideAAChallenge", [challenge])
         }]
     })
 }
 
 export function _setPACEProtocolCompletion(completion) {
     _setEvent("paceProtocolCompletionEvent", completion, json => {
-        return [JSON.parse(json).map(item => PACEProtocol.fromJson(item)), protocol => {
-            exec("selectPACEProtocol", [protocol])
+        return [JSON.parse(json).map(item => PACEProtocol.fromJson(item)), async protocol => {
+            await exec("selectPACEProtocol", [protocol])
         }]
     })
 }
 
 export function _setCAProtocolCompletion(completion) {
     _setEvent("caProtocolCompletionEvent", completion, json => {
-        return [JSON.parse(json).map(item => CAProtocol.fromJson(item)), protocol => {
-            exec("selectCAProtocol", [protocol])
+        return [JSON.parse(json).map(item => CAProtocol.fromJson(item)), async protocol => {
+            await exec("selectCAProtocol", [protocol])
         }]
     })
 }
