@@ -28,21 +28,21 @@ export declare class Application {
 
 /** Type of application of electronic document. */
 export declare enum RFIDApplicationType {
-    UNSPECIFIED = 0,
-    ROOT_FILES = 0,
+    UNSPECIFIED,
+    ROOT_FILES,
     /** ePassport. */
-    E_PASSPORT = 1,
-    E_ID = 2,
-    E_SIGN = 3,
-    E_DL = 4,
+    E_PASSPORT,
+    E_ID,
+    E_SIGN,
+    E_DL,
     /** Travel Records. */
-    LDS2_TRAVEL_RECORDS = 5,
+    LDS2_TRAVEL_RECORDS,
     /** Visa Records. */
-    LDS2_VISA_RECORDS = 6,
+    LDS2_VISA_RECORDS,
     /** Add Biometrics. */
-    LDS2_ADD_BIOMETRICS = 7,
+    LDS2_ADD_BIOMETRICS,
     /** eDTC PC. */
-    E_DTC_PC = 8,
-    APPLET_ROOT = 50,
-    USER_DEFINED = 100,
+    E_DTC_PC,
+    APPLET_ROOT,
+    USER_DEFINED,
 }
