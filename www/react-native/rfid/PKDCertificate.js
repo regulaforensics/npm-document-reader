@@ -28,6 +28,7 @@ export class PKDCertificate {
 }
 
 export const PKDResourceType = {
+    UNKNOWN: -1,
     CERTIFICATE_PA: 0,
     CERTIFICATE_TA: 1,
     LDIF: 2,

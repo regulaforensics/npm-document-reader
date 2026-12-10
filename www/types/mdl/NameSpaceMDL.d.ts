@@ -11,6 +11,6 @@ export declare class NameSpaceMDL {
 }
 
 export declare enum MDLIntentToRetain {
-    FALSE = 0,
-    TRUE = 1,
+    FALSE,
+    TRUE,
 }

@@ -302,7 +302,6 @@ export declare class ProcessParams {
      * Change the format string of displayed dates in the results.
      *
      * Mask examples: `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `dd/mm/yy`.
-     * Set to `null` to revert default value.
      *
      * @default depends on the device's locale.
      */
@@ -455,16 +454,17 @@ export declare enum MeasureSystem {
      * such as meters and grams and adds prefixes like kilo, milli
      * and centi to count orders of magnitude.
      */
-    METRIC = 0,
+    METRIC,
 
     /**
      * The Imperial System of Measurement, where things are measured in feet,
      * inches and pounds.
      */
-    IMPERIAL = 1,
+    IMPERIAL,
 }
 
 export declare enum MRZFormat {
+    UNKNOWN = "",
     FORMAT_1X30 = "1x30",
     FORMAT_3X30 = "3x30",
     FORMAT_2X36 = "2x36",
@@ -490,7 +490,7 @@ export declare enum LogLevel {
  * Enumeration contains the types of barcodes that can be processed.
  */
 export declare enum MrzDetectionModes {
-    DEFAULT = 0,
-    RESIZE_BINARIZE_WINDOW = 1,
-    BLUR_BEFORE_BINARIZATION = 2,
+    DEFAULT,
+    RESIZE_BINARIZE_WINDOW,
+    BLUR_BEFORE_BINARIZATION,
 }

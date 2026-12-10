@@ -1,18 +1,18 @@
 export declare enum RFIDAccessControlProcedureType {
     /** Type is not defined. */
-    UNDEFINED = 0,
+    UNDEFINED,
     /** Basic Access Control (BAC) / Protection (BAP). */
-    BAC = 1,
+    BAC,
     /** Password Authenticated Connection Establishment. */
-    PACE = 2,
+    PACE,
     /** Chip Authentication. */
-    CA = 3,
+    CA,
     /** Terminal Authentication. */
-    TA = 4,
+    TA,
     /** Active Authentication. */
-    AA = 5,
+    AA,
     /** Restricted Identification. */
-    RI = 6,
+    RI,
     /** Card info. */
-    CARD_INFO = 10
+    CARD_INFO
 }

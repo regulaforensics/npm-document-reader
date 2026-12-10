@@ -11,28 +11,29 @@ export declare class PKDCertificate {
 }
 
 export declare enum PKDResourceType {
+    UNKNOWN,
     /** Certificate file contents (.pem, .cer, .crt, .der). */
-    CERTIFICATE_PA = 0,
+    CERTIFICATE_PA,
     /** Certificate file contents (.cvcert) and private key file contents (.pkcs8). */
-    CERTIFICATE_TA = 1,
+    CERTIFICATE_TA,
     /** LDIF file contents (.ldif). */
-    LDIF = 2,
+    LDIF,
     /** CRL file contents (.crl). */
-    CRL = 3,
+    CRL,
     /** Master List (.ml, .mls). */
-    ML = 4,
+    ML,
     /** Defect List (.dl, .dls, .dfl). */
-    DEFL = 5,
+    DEFL,
     /** Deviance List (.dl, .dls, .dvl). */
-    DEVL = 6,
+    DEVL,
     /** Black List (.bl, .bls). */
-    BL = 7,
+    BL,
     /** LDIF file contents for TA. */
-    LDIF_TA = 8,
+    LDIF_TA,
     /** Master List with CV certificates for TA. */
-    ML_TA = 9,
+    ML_TA,
     /** CBOR List. */
-    CBOR = 10,
+    CBOR,
 }
 
 export declare namespace PKDResourceType {

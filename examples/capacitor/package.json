@@ -7,7 +7,7 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/document-reader": "9.12.1495-nightly",
+    "@regulaforensics/document-reader": "9.12.1502-nightly",
     "@regulaforensics/document-reader-core-fullauthrfid": "9.11.3860",
     "@regulaforensics/document-reader-btdevice": "9.11.245",
     "@capacitor/cli": "^8.5.2",
@@ -21,6 +21,9 @@
     "xcode": {
       "uuid": "^11.1.1"
     },
-    "source-map-js": "^1.2.2"
+    "source-map-js": "^1.2.2",
+    "glob@^10": "^14.0.6",
+    "minimatch@^9": "^11.0.8",
+    "tar@^7": "^8.0.2"
   }
 }

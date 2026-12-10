@@ -4,107 +4,107 @@
  */
 export declare enum SecurityFeatureType {
     /** Will be returned if getByValue if a non-existent was passed. */
-    UNKNOWN = -2,
-    NONE = -1,
+    UNKNOWN,
+    NONE,
     /** Blank element. */
-    BLANK = 0,
+    BLANK,
     /** Personalization element. */
-    FILL = 1,
+    FILL,
     /** Photo. */
-    PHOTO = 2,
+    PHOTO,
     /** MRZ. */
-    MRZ = 3,
+    MRZ,
     /** Photo surrounding area. */
-    FALSE_LUMINESCENCE = 4,
+    FALSE_LUMINESCENCE,
     /** Reserved for internal use. */
-    HOLO_SIMPLE = 5,
+    HOLO_SIMPLE,
     /** Reserved for internal use. */
-    HOLO_VERIFY_STATIC = 6,
+    HOLO_VERIFY_STATIC,
     /** Reserved for internal use. */
-    HOLO_VERIFY_MULTI_STATIC = 7,
+    HOLO_VERIFY_MULTI_STATIC,
     /** Reserved for internal use. */
-    HOLO_VERIFY_DINAMIC = 8,
+    HOLO_VERIFY_DINAMIC,
     /** Reserved for internal use. */
-    PATTERN_NOT_INTERRUPTED = 9,
+    PATTERN_NOT_INTERRUPTED,
     /** Reserved for internal use. */
-    PATTERN_NOT_SHIFTED = 10,
+    PATTERN_NOT_SHIFTED,
     /** Reserved for internal use. */
-    PATTERN_SAME_COLORS = 11,
+    PATTERN_SAME_COLORS,
     /** Reserved for internal use. */
-    PATTERN_IR_INVISIBLE = 12,
+    PATTERN_IR_INVISIBLE,
     /** Reserved for internal use. */
-    PHOTO_SIZE_CHECK = 13,
+    PHOTO_SIZE_CHECK,
     /** Main portrait and ghost portrait comparison. */
-    PORTRAIT_COMPARISON_VS_GHOST = 14,
+    PORTRAIT_COMPARISON_VS_GHOST,
     /** Main portrait and RFID portrait comparison. */
-    PORTRAIT_COMPARISON_VS_RFID = 15,
+    PORTRAIT_COMPARISON_VS_RFID,
     /** Main portrait and other page portrait comparison. */
-    PORTRAIT_COMPARISON_VS_VISUAL = 16,
+    PORTRAIT_COMPARISON_VS_VISUAL,
     /** Barcode format check. */
-    BARCODE = 17,
+    BARCODE,
     /** Different lines thickness. */
-    PATTERN_DIFFERENT_LINES_THICKNESS = 18,
+    PATTERN_DIFFERENT_LINES_THICKNESS,
     /** Portrait comparison with image from camera. */
-    PORTRAIT_COMPARISON_VS_CAMERA = 19,
+    PORTRAIT_COMPARISON_VS_CAMERA,
     /** Portrait comparison with image from RFID. */
-    PORTRAIT_COMPARISON_RFID_VS_CAMERA = 20,
+    PORTRAIT_COMPARISON_RFID_VS_CAMERA,
     /** Ghost photo. */
-    GHOST_PHOTO = 21,
+    GHOST_PHOTO,
     /** Clear ghost photo. */
-    CLEAR_GHOST_PHOTO = 22,
+    CLEAR_GHOST_PHOTO,
     /** Invisible object. */
-    INVISIBLE_OBJECT = 23,
+    INVISIBLE_OBJECT,
     /** Low contrast object. */
-    LOW_CONTRAST_OBJECT = 24,
+    LOW_CONTRAST_OBJECT,
     /** Photo color type. */
-    PHOTO_COLOR = 25,
+    PHOTO_COLOR,
     /** Photo squareness check. */
-    PHOTO_SHAPE = 26,
+    PHOTO_SHAPE,
     /** Photo corners shape. */
-    PHOTO_CORNERS = 27,
-    DOCUMENT_CANCELLING_DETECTOR = 28,
-    OCR = 28,
-    PORTRAIT_COMPARISON_EXTVS_VISUAL = 29,
-    PORTRAIT_COMPARISON_EXTVS_RFID = 30,
-    PORTRAIT_COMPARISON_EXTVS_LIVE = 31,
-    LIVENESS_DEPTH = 32,
-    MICROTEXT = 33,
-    FLUORESCENT_OBJECT = 34,
-    LANDMARKS_CHECK = 35,
-    FACE_PRESENCE = 36,
-    FACE_ABSENCE = 38,
-    LIVENESS_SCREEN_CAPTURE = 39,
+    PHOTO_CORNERS,
+    DOCUMENT_CANCELLING_DETECTOR,
+    OCR,
+    PORTRAIT_COMPARISON_EXTVS_VISUAL,
+    PORTRAIT_COMPARISON_EXTVS_RFID,
+    PORTRAIT_COMPARISON_EXTVS_LIVE,
+    LIVENESS_DEPTH,
+    MICROTEXT,
+    FLUORESCENT_OBJECT,
+    LANDMARKS_CHECK,
+    FACE_PRESENCE,
+    FACE_ABSENCE,
+    LIVENESS_SCREEN_CAPTURE,
     /** Checking the presence of a device that could be used for document capturing. */
-    LIVENESS_ELECTRONIC_DEVICE = 40,
-    LIVENESS_OVI = 41,
-    BARCODE_SIZE_CHECK = 42,
-    LAS_INK = 43,
-    LIVENESS_MLI = 44,
-    LIVENESS_BARCODE_BACKGROUND = 45,
+    LIVENESS_ELECTRONIC_DEVICE,
+    LIVENESS_OVI,
+    BARCODE_SIZE_CHECK,
+    LAS_INK,
+    LIVENESS_MLI,
+    LIVENESS_BARCODE_BACKGROUND,
     /** Visual zone portrait image vs. image from barcode. */
-    PORTRAIT_COMPARISON_VS_BARCODE = 46,
+    PORTRAIT_COMPARISON_VS_BARCODE,
     /** Image from barcode vs. image from RFID. */
-    PORTRAIT_COMPARISON_RFID_VS_BARCODE = 47,
+    PORTRAIT_COMPARISON_RFID_VS_BARCODE,
     /** Image from barcode vs. external source image. */
-    PORTRAIT_COMPARISON_EXT_VS_BARCODE = 48,
+    PORTRAIT_COMPARISON_EXT_VS_BARCODE,
     /** Image from barcode vs. photo from camera. */
-    PORTRAIT_COMPARISON_BARCODE_VS_CAMERA = 49,
+    PORTRAIT_COMPARISON_BARCODE_VS_CAMERA,
     /** Digital signature сheck. */
-    CHECK_DIGITAL_SIGNATURE = 50,
+    CHECK_DIGITAL_SIGNATURE,
     /** Contact сhip check. */
-    CONTACT_CHIP_CLASSIFICATION = 51,
-    HEAD_POSITION_CHECK = 52,
-    LIVENESS_BLACK_AND_WHITE_COPY_CHECK = 53,
-    LIVENESS_DYNAPRINT = 54,
-    LIVENESS_GEOMETRY_CHECK = 55,
+    CONTACT_CHIP_CLASSIFICATION,
+    HEAD_POSITION_CHECK,
+    LIVENESS_BLACK_AND_WHITE_COPY_CHECK,
+    LIVENESS_DYNAPRINT,
+    LIVENESS_GEOMETRY_CHECK,
     /** Age check. */
-    AGE_CHECK = 56,
+    AGE_CHECK,
     /** Sex check. */
-    SEX_CHECK = 57,
-    PORTRAIT_COMPARISON_RFIDVSGHOST = 58,
-    PORTRAIT_COMPARISON_BARCODEVSGHOST = 59,
-    PORTRAIT_COMPARISON_GHOSTVSLIVE = 60,
-    PORTRAIT_COMPARISON_EXTVSGHOST = 61,
-    SIGNATURE_PRESENCE = 62,
-    DAMAGE_CHECK = 63,
+    SEX_CHECK,
+    PORTRAIT_COMPARISON_RFIDVSGHOST,
+    PORTRAIT_COMPARISON_BARCODEVSGHOST,
+    PORTRAIT_COMPARISON_GHOSTVSLIVE,
+    PORTRAIT_COMPARISON_EXTVSGHOST,
+    SIGNATURE_PRESENCE,
+    DAMAGE_CHECK,
 }

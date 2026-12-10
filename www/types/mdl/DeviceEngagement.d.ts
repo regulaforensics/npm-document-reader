@@ -11,6 +11,6 @@ export declare class DeviceEngagement {
 }
 
 export declare enum MDLDeviceEngagement {
-    QR = 0,
-    NFC = 1,
+    QR,
+    NFC,
 }

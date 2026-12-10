@@ -77,14 +77,15 @@ export declare enum Scenario {
  * Contains set of values of the application's orientation.
  */
 export declare enum DocReaderOrientation {
+    UNKNOWN,
     /** All interface orientations - orientation not set, activities will rotate. */
-    ALL = 0,
+    ALL,
     /** A portrait interface orientation. */
-    PORTRAIT = 1,
+    PORTRAIT,
     /** Both landscape-left and landscape-right interface orientation. */
-    LANDSCAPE = 2,
+    LANDSCAPE,
     /** A landscape-left interface orientation. */
-    LANDSCAPE_LEFT = 3,
+    LANDSCAPE_LEFT,
     /** A landscape-right interface orientation. */
-    LANDSCAPE_RIGHT = 4
+    LANDSCAPE_RIGHT
 }
