@@ -74,7 +74,7 @@ func methodCall(_ method: String, _ callback: @escaping Callback) {
     case("recognize"): let config = DocReader.RecognizeConfig.decode(args(0))!
         withPresenter { docReader.recognizeImage(fromPresenter: $0, config: config, completion: completion) }
     case("startNewPage"): docReader.startNewPage()
-    case("stopScanner"): DispatchQueue.main.async { docReader.stopScanner(nil) }
+    case("stopScanner"): docReader.stopScanner(nil)
     case("startRFIDReader"):
         rfidReaderRequest = args(0)
         withPresenter { docReader.startRFIDReader(fromPresenter: $0, completion: completion) }

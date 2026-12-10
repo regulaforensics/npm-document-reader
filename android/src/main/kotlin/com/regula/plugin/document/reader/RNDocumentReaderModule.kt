@@ -19,8 +19,6 @@ import com.facebook.react.bridge.ReadableArray
 import com.facebook.react.modules.core.DeviceEventManagerModule
 import com.facebook.react.modules.core.PermissionAwareActivity
 import com.facebook.react.uimanager.ViewManager
-import org.json.JSONArray
-import org.json.JSONObject
 
 var listenerCount = 0
 
@@ -37,8 +35,7 @@ val lifecycle: Lifecycle
 
 fun sendEvent(event: String, data: Any? = "") {
     if (listenerCount <= 0) return
-    val result = if (data is JSONObject || data is JSONArray) data.toString() else data.toString() + ""
-    binding.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java).emit(event, result)
+    binding.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java).emit(event, data.toSendable())
 }
 
 @Suppress("UNCHECKED_CAST")
