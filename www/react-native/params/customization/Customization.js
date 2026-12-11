@@ -647,20 +647,17 @@ export class Customization {
 }
 
 export const Cap = {
-    UNKNOWN: -1,
     BUTT: 0,
     ROUND: 1,
     SQUARE: 2
 };
 
 export const FrameShapeType = {
-    UNKNOWN: -1,
     LINE: 0,
     CORNER: 1
 };
 
 export const CustomButtonTag = {
-    UNKNOWN: -1,
     CLOSE: 1001,
     TORCH: 1002,
     CAPTURE: 1003,

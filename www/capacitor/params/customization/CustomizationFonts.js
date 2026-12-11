@@ -149,7 +149,6 @@ export class Font {
 }
 
 export const FontStyle = {
-    UNKNOWN: -1,
     NORMAL: 0,
     BOLD: 1,
     ITALIC: 2,

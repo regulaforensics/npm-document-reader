@@ -619,8 +619,8 @@ export class DocumentReader {
 
     async retrieveData(retrieval, options) {
         var func = "startRetrieveData";
-        if (options?.withoutUI == MDLDeviceRetrieval.NFC) func = "retrieveDataNFC";
-        if (options?.withoutUI == MDLDeviceRetrieval.BLE) func = "retrieveDataBLE";
+        if (options?.withoutUI == MDLDeviceRetrieval.NFC) func = "engageDeviceNFC";
+        if (options?.withoutUI == MDLDeviceRetrieval.BLE) func = "engageDeviceBLE";
 
         var response = await exec(func, [retrieval.toJson(), options?.engagement?.toJson()]);
         var jsonObject = JSON.parse(response);

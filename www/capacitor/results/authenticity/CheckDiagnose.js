@@ -1,5 +1,4 @@
 export const CheckDiagnose = {
-    UNKNOWN: 0,
     PASS: 1,
     INVALID_INPUT_DATA: 2,
     INTERNAL_ERROR: 3,

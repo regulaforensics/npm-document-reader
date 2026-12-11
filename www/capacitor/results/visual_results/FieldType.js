@@ -1,7 +1,6 @@
 import { exec } from "../../internal/bridge";
 
 export const FieldType = {
-  UNKNOWN: -1,
   DOCUMENT_CLASS_CODE: 0,
   ISSUING_STATE_CODE: 1,
   DOCUMENT_NUMBER: 2,
@@ -444,8 +443,8 @@ export const FieldType = {
   DL_CLASSCODE_J_FROM: 487,
   DL_CLASSCODE_J_TO: 488,
   DL_CLASSCODE_J_NOTES: 489,
-  DL_CLASSCODE_LC_FROM: 490,
-  DL_CLASSCODE_LC_TO: 491,
+  DL_CLASSCODE_LK_FROM: 490,
+  DL_CLASSCODE_LK_TO: 491,
   DLC_LASSCODE_LC_NOTES: 492,
   BANKCARDNUMBER: 493,
   BANKCARDVALIDTHRU: 494,
@@ -668,5 +667,5 @@ export const FieldType = {
 }
 
 FieldType.getTranslation = async function (value) {
-  return await exec("getTranslation", ["VisualFieldType", value]);
+  return await exec("getTranslation", ["FieldType", value]);
 }

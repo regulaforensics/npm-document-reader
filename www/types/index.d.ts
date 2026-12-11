@@ -631,25 +631,25 @@ export type VideoEncoderCompletion = (filePath: string) => void;
 /** Contains all possible DocumentReaderNotification callback codes */
 export declare enum DocReaderAction {
     /** Processing finished, the results were received */
-    COMPLETE,
+    COMPLETE = 0,
     /** Processing didn't finish, intermediate results may be obtained */
-    PROCESS,
+    PROCESS = 1,
     /** Processing of a page is completed, the next one can be processed */
-    MORE_PAGES_AVAILABLE,
+    MORE_PAGES_AVAILABLE = 2,
     /** Processing was cancelled, incomplete results may be obtained */
-    CANCEL,
+    CANCEL = 3,
     /** An error occurred during processing, incomplete results may be obtained */
-    ERROR,
+    ERROR = 4,
     /** Processing of a hologram is started */
-    PROCESS_WHITE_FLASHLIGHT,
+    PROCESS_WHITE_FLASHLIGHT = 5,
     /** Processing is finished by timeout, intermediate results can be received. Processing finishes due to non-compliance with the image quality requirements */
-    TIMEOUT,
+    TIMEOUT = 6,
     /** Online processing is started */
-    PROCESSING_ON_SERVICE,
+    PROCESSING_ON_SERVICE = 7,
     /** Processing didn't finish, intermediate results may be obtained, UV images may be obtained */
-    PROCESS_WHITE_UV_IMAGES,
+    PROCESS_WHITE_UV_IMAGES = 102,
     /** Processing didn't finish, intermediate results may be obtained, IR images may be obtained */
-    PROCESS_IR_FRAME,
+    PROCESS_IR_FRAME = 103,
 }
 
 export declare namespace DocReaderAction {

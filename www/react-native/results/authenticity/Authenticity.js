@@ -1,5 +1,4 @@
 export const Authenticity = {
-    UNKNOWN: -1,
     NONE: 0,
     UV_LUMINESCENCE: 1,
     IR_B900: 2,
@@ -20,6 +19,6 @@ export const Authenticity = {
     LIVENESS: 2097152,
     OCR: 4194304,
     MRZ: 8388608,
-    PROPERTY: 33554432,
+    PROPERT: 33554432,
     STATUS_ONLY: 2147483648,
 }

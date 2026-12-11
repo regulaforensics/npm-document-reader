@@ -1,7 +1,6 @@
 import { exec } from "../../internal/bridge";
 
 export const RFIDDataFileType = {
-  UNKNOWN: -1,
   UNSPECIFIED: 0,
   PASSPORT_DG1: 1,
   PASSPORT_DG2: 2,

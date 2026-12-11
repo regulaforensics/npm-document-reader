@@ -701,7 +701,6 @@ export const MeasureSystem = {
 };
 
 export const MRZFormat = {
-    UNKNOWN: "",
     FORMAT_1X30: "1x30",
     FORMAT_3X30: "3x30",
     FORMAT_2X36: "2x36",

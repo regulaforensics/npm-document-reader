@@ -1,5 +1,4 @@
 export const BarcodeType = {
-    UNKNOWN: 0,
     BCT_CODE128: 1,
     CODE39: 2,
     EAN8: 3,
