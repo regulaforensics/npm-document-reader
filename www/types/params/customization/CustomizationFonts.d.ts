@@ -56,8 +56,9 @@ export declare class Font {
 }
 
 export declare enum FontStyle {
-    NORMAL = 0,
-    BOLD = 1,
-    ITALIC = 2,
-    BOLD_ITALIC = 3,
+    UNKNOWN,
+    NORMAL,
+    BOLD,
+    ITALIC,
+    BOLD_ITALIC,
 }

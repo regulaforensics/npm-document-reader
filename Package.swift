@@ -10,7 +10,7 @@ let package = Package(
         .package(url: "https://github.com/apache/cordova-ios.git", branch: "master"),
         .package(
             url: "https://github.com/regulaforensics/DocumentReader-Swift-Package",
-            exact: "9.10.7402"
+            exact: "9.7.6799-beta"
         )
     ],
     targets: [
@@ -21,8 +21,7 @@ let package = Package(
                 .product(name: "DocumentReader", package: "DocumentReader-Swift-Package")
             ],
             path: "ios",
-            exclude: ["RNDocumentReader.h", "RNDocumentReader.m"],
-            publicHeadersPath: "spm"
+            exclude: ["RNDocumentReader.swift", "RNDocumentReader.m"]
         )
     ]
 )

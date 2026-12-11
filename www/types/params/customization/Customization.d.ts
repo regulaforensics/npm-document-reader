@@ -103,6 +103,14 @@ export declare class Customization {
 
     multipageButtonText?: string;
 
+    /** Font family used by SDK UI elements when a more specific font is not configured.
+     * 
+     * Set to nil to use the system font family. Default: nil.
+     * 
+     * Beware that Android and iOS have diffrent font names.
+     */
+    globalFontFamily?: string;
+
     /** Allows you to set a color for the camera frame when a document is out of the camera frame or is not detected. */
     cameraFrameDefaultColor?: number;
 
@@ -552,33 +560,36 @@ export declare class Customization {
 }
 
 export declare enum Cap {
-    BUTT = 0,
-    ROUND = 1,
-    SQUARE = 2,
+    UNKNOWN,
+    BUTT,
+    ROUND,
+    SQUARE,
 }
 
 export declare enum FrameShapeType {
+    UNKNOWN,
     /** Camera frame is rectangle. */
-    LINE = 0,
+    LINE,
     /** Camera frame only consists of corners of the rectangle. */
-    CORNER = 1,
+    CORNER,
 }
 
 /**
  * Button tags for UI customization.
  */
 export declare enum CustomButtonTag {
-    CLOSE = 1001,
-    TORCH = 1002,
-    CAPTURE = 1003,
-    CHANGE_FRAME = 1004,
-    SKIP = 1005,
-    CAMERA_SWITCH = 1006,
+    UNKNOWN,
+    CLOSE,
+    TORCH,
+    CAPTURE,
+    CHANGE_FRAME,
+    SKIP,
+    CAMERA_SWITCH,
 }
 
 export declare enum CustomizationTheme {
     /** Increased opacity and more contrast. */
-    CLEAR = 0,
+    CLEAR,
     /** Transparent, revealing the content beneath. */
-    LIQUID_GLASS = 1,
+    LIQUID_GLASS,
 }
