@@ -1,7 +1,0 @@
-module _regulaforensics_module_place_holder {
-    header "../CVDDocumentReader.h"
-    header "../RGLWMain.h"
-    header "../RGLWJSONConstructor.h"
-    header "../RGLWConfig.h"
-    export *
-}

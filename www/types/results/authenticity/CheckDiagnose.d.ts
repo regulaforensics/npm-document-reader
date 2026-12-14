@@ -4,239 +4,239 @@
  */
 export declare enum CheckDiagnose {
     /** Check was not performed. */
-    UNKNOWN = 0,
+    UNKNOWN,
     /** Check was ok. */
-    PASS = 1,
+    PASS,
     /** Invalid input data. */
-    INVALID_INPUT_DATA = 2,
+    INVALID_INPUT_DATA,
     /** Internal error in module. */
-    INTERNAL_ERROR = 3,
+    INTERNAL_ERROR,
     /** Exception caught */
-    EXCEPTION_IN_MODULE = 4,
+    EXCEPTION_IN_MODULE,
     /** Can't make reliable decision. */
-    UNCERTAIN_VERIFICATION = 5,
+    UNCERTAIN_VERIFICATION,
     /** Image in necessary light is not found. */
-    NECESSARY_IMAGE_NOT_FOUND = 7,
+    NECESSARY_IMAGE_NOT_FOUND,
     /** Necessary side of photo not found. */
-    PHOTO_SIDES_NOT_FOUND = 8,
+    PHOTO_SIDES_NOT_FOUND,
     /** Invalid checksum. */
-    INVALID_CHECKSUM = 10,
+    INVALID_CHECKSUM,
     /** Syntactical error. */
-    SYNTAX_ERROR = 11,
+    SYNTAX_ERROR,
     /** Logical error. */
-    LOGIC_ERROR = 12,
+    LOGIC_ERROR,
     /** Comparison was incorrect. */
-    SOURCES_COMPARISON_ERROR = 13,
+    SOURCES_COMPARISON_ERROR,
     /** Logical error, e.g. the current date is less than issue date. */
-    FIELDS_COMPARISON_LOGIC_ERROR = 14,
+    FIELDS_COMPARISON_LOGIC_ERROR,
     /** Wrong field format. */
-    INVALID_FIELD_FORMAT = 15,
+    INVALID_FIELD_FORMAT,
     /** Element of the luminescense in the UV does not meet the standard. */
-    TRUE_LUMINISCENCE_ERROR = 20,
+    TRUE_LUMINISCENCE_ERROR,
     /** The presence of excess luminescence in UV. */
-    FALSE_LUMINISCENCE_ERROR = 21,
+    FALSE_LUMINISCENCE_ERROR,
     /** Pattern does not match the standard. */
-    FIXED_PATTERN_ERROR = 22,
+    FIXED_PATTERN_ERROR,
     /** Low contrast of object in transmitted IR light. */
-    LOW_CONTRAST_IN_IR_LIGHT = 23,
+    LOW_CONTRAST_IN_IR_LIGHT,
     /** Background of page is too light or has invalid color. */
-    INCORRECT_BACKGROUND_LIGHT = 24,
+    INCORRECT_BACKGROUND_LIGHT,
     /** Background lightness of two pages is different. */
-    BACKGROUND_COMPARISON_ERROR = 25,
+    BACKGROUND_COMPARISON_ERROR,
     /** Text has incorrect color of luminescence in UV light. */
-    INCORRECT_TEXT_COLOR = 26,
+    INCORRECT_TEXT_COLOR,
     /** Invalid luminescence in photo area. */
-    PHOTO_FALSE_LUMINISCENCE = 27,
+    PHOTO_FALSE_LUMINISCENCE,
     /** Object is too shifted from standard coordinates. */
-    TOO_MUCH_SHIFT = 28,
+    TOO_MUCH_SHIFT,
     /** Contact chip type mismatch. */
-    CONTACT_CHIP_TYPE_MISMATCH = 29,
+    CONTACT_CHIP_TYPE_MISMATCH,
     /** No protective fibers were found in UV. */
-    FIBERS_NOT_FOUND = 30,
+    FIBERS_NOT_FOUND,
     /** Error finding fibers, too many objects. */
-    TOO_MANY_OBJECTS = 31,
+    TOO_MANY_OBJECTS,
     /** Speck or exposure in UV image. */
-    SPECKS_IN_UV = 33,
+    SPECKS_IN_UV,
     /** Resolution too low for fibers search. */
-    TOO_LOW_RESOLUTION = 34,
+    TOO_LOW_RESOLUTION,
     /** Erroneous visibility of the element in IR. */
-    INVISIBLE_ELEMENT_PRESENT = 40,
+    INVISIBLE_ELEMENT_PRESENT,
     /** Element is absent in IR. */
-    VISIBLE_ELEMENT_ABSENT = 41,
+    VISIBLE_ELEMENT_ABSENT,
     /** Element should be in color. */
-    ELEMENT_SHOULD_BE_COLORED = 42,
+    ELEMENT_SHOULD_BE_COLORED,
     /** Element should be in grayscale. */
-    ELEMENT_SHOULD_BE_GRAYSCALE = 43,
-    PHOTO_WHITE_IR_DONT_MATCH = 44,
+    ELEMENT_SHOULD_BE_GRAYSCALE,
+    PHOTO_WHITE_IR_DONT_MATCH,
     /** Glow paper in MRZ. */
-    UV_DULL_PAPER_MRZ = 50,
+    UV_DULL_PAPER_MRZ,
     /** Luminescence characters in MRZ. */
-    FALSE_LUMINISCENCE_IN_MRZ = 51,
+    FALSE_LUMINISCENCE_IN_MRZ,
     /** Glow in the field of photo paper. */
-    UV_DULL_PAPER_PHOTO = 52,
+    UV_DULL_PAPER_PHOTO,
     /** Glow of the whole paper form. */
-    UV_DULL_PAPER_BLANK = 53,
+    UV_DULL_PAPER_BLANK,
     /** Glow of the document in UV. */
-    UV_DULL_PAPER_ERROR = 54,
+    UV_DULL_PAPER_ERROR,
     /** Element of blank has luminescence. */
-    FALSE_LUMINISCENCE_IN_BLANK = 55,
+    FALSE_LUMINISCENCE_IN_BLANK,
     /** Violation of the retro-reflective protection. */
-    BAD_AREA_IN_AXIAL = 60,
+    BAD_AREA_IN_AXIAL,
     /** Invalid params for IPI check. */
-    FALSE_IPI_PARAMETERS = 65,
+    FALSE_IPI_PARAMETERS,
     /** IR image too bright. */
-    FIELD_POS_CORRECTOR_HIGHLIGHT_IR = 80,
+    FIELD_POS_CORRECTOR_HIGHLIGHT_IR,
     /** Glares in photo area. */
-    FIELD_POS_CORRECTOR_GLARES_IN_PHOTO_AREA = 81,
+    FIELD_POS_CORRECTOR_GLARES_IN_PHOTO_AREA,
     /** Photo replaced. */
-    FIELD_POS_CORRECTOR_PHOTO_REPLACED = 82,
+    FIELD_POS_CORRECTOR_PHOTO_REPLACED,
     /** Facial landmarks (eyes) check error. */
-    FIELD_POS_CORRECTOR_LANDMARKS_CHECK_ERROR = 83,
+    FIELD_POS_CORRECTOR_LANDMARKS_CHECK_ERROR,
     /** No facial image found. */
-    FIELD_POS_CORRECTOR_FACE_PRESENCE_CHECK_ERROR = 84,
+    FIELD_POS_CORRECTOR_FACE_PRESENCE_CHECK_ERROR,
     /** Facial image is found. */
-    FIELD_POS_CORRECTOR_FACE_ABSENCE_CHECK_ERROR = 85,
-    CHD_FIELD_POS_CORRECTOR_INCORRECT_HEAD_POSITION = 86,
+    FIELD_POS_CORRECTOR_FACE_ABSENCE_CHECK_ERROR,
+    CHD_FIELD_POS_CORRECTOR_INCORRECT_HEAD_POSITION,
     /** Age check error. */
-    CHD_FIELD_POS_CORRECTOR_AGE_CHECK_ERROR = 87,
+    CHD_FIELD_POS_CORRECTOR_AGE_CHECK_ERROR,
     /** Sex check error. */
-    CHD_FIELD_POS_CORRECTOR_SEX_CHECK_ERROR = 88,
+    CHD_FIELD_POS_CORRECTOR_SEX_CHECK_ERROR,
     /** OVI object is not visible in IR. */
-    OVI_IR_INVISIBLE = 90,
+    OVI_IR_INVISIBLE,
     /** Insufficient area of the object OVI. */
-    OVI_INSUFFICIENT_AREA = 91,
+    OVI_INSUFFICIENT_AREA,
     /** OVI color of an object does not change. */
-    OVI_COLOR_INVARIABLE = 92,
+    OVI_COLOR_INVARIABLE,
     /** Impossible to determine the color of the AXIAL image. */
-    OVI_BAD_COLOR_FRONT = 93,
+    OVI_BAD_COLOR_FRONT,
     /** Impossible to determine the color of the WHITE image. */
-    OVI_BAD_COLOR_SIDE = 94,
+    OVI_BAD_COLOR_SIDE,
     /** Wide color spread. */
-    OVI_WIDE_COLOR_SPREAD = 95,
+    OVI_WIDE_COLOR_SPREAD,
     /** Not enough color information. */
-    OVI_BAD_COLOR_PERCENT = 96,
+    OVI_BAD_COLOR_PERCENT,
     /** Hologram element absent. */
-    HOLOGRAM_ELEMENT_ABSENT = 100,
+    HOLOGRAM_ELEMENT_ABSENT,
     /** There are no side or top images. Check cancelled. */
-    HOLOGRAM_SIDE_TOP_IMAGES_ABSENT = 101,
+    HOLOGRAM_SIDE_TOP_IMAGES_ABSENT,
     /** Hologram element present. */
-    HOLOGRAM_ELEMENT_PRESENT = 102,
-    HOLOGRAM_FRAMES_IS_ABSENT = 103,
-    HOLOGRAM_HOLO_FIELD_IS_ABSENT = 104,
+    HOLOGRAM_ELEMENT_PRESENT,
+    HOLOGRAM_FRAMES_IS_ABSENT,
+    HOLOGRAM_HOLO_FIELD_IS_ABSENT,
     /** Pattern is interrupted. */
-    PHOTO_PATTERN_INTERRUPTED = 110,
+    PHOTO_PATTERN_INTERRUPTED,
     /** Some of the patterns are shifted relative to each other. */
-    PHOTO_PATTERN_SHIFTED = 111,
+    PHOTO_PATTERN_SHIFTED,
     /** Some parts of the pattern have different color. */
-    PHOTO_PATTERN_DIFFERENT_COLORS = 112,
+    PHOTO_PATTERN_DIFFERENT_COLORS,
     /** Pattern visible in the infrared. */
-    PHOTO_PATTERN_IR_VISIBLE = 113,
+    PHOTO_PATTERN_IR_VISIBLE,
     /** Edge of the photo does not intersect with the pattern. Check cancelled. */
-    PHOTO_PATTERN_NOT_INTERSECT = 114,
+    PHOTO_PATTERN_NOT_INTERSECT,
     /** Size of the photo does not correspond to requirements. */
-    PHOTO_SIZE_IS_WRONG = 115,
+    PHOTO_SIZE_IS_WRONG,
     /** Some parts of the pattern have invalid color. */
-    PHOTO_PATTERN_INVALID_COLOR = 116,
+    PHOTO_PATTERN_INVALID_COLOR,
     /** Some patterns are relatively shifted. */
-    PHOTO_PATTERN_SHIFTED_VERT = 117,
+    PHOTO_PATTERN_SHIFTED_VERT,
     /** Not found Pattern. Check cancelled. */
-    PHOTO_PATTERN_PATTERN_NOT_FOUND = 118,
+    PHOTO_PATTERN_PATTERN_NOT_FOUND,
     /** Different lines thickness. */
-    PHOTO_PATTERN_DIFFERENT_LINES_THICKNESS = 119,
+    PHOTO_PATTERN_DIFFERENT_LINES_THICKNESS,
     /** Photo shape is not rectangular. */
-    PHOTO_IS_NOT_RECTANGLE = 120,
+    PHOTO_IS_NOT_RECTANGLE,
     /** Photo corners don't meet the requirements. */
-    PHOTO_CORNERS_IS_WRONG = 121,
+    PHOTO_CORNERS_IS_WRONG,
     /** For internal use only. */
-    DOCUMENT_IS_CANCELLING = 122,
+    DOCUMENT_IS_CANCELLING,
     /**Text color should be blue. */
-    TEXT_COLOR_SHOULD_BE_BLUE = 130,
+    TEXT_COLOR_SHOULD_BE_BLUE,
     /** Text color should be green. */
-    TEXT_COLOR_SHOULD_BE_GREEN = 131,
+    TEXT_COLOR_SHOULD_BE_GREEN,
     /** Text color should be red. */
-    TEXT_COLOR_SHOULD_BE_RED = 132,
+    TEXT_COLOR_SHOULD_BE_RED,
     /** Text should be black. */
-    TEXT_SHOULD_BE_BLACK = 133,
+    TEXT_SHOULD_BE_BLACK,
     /** Security text is absent. */
-    SECURITY_TEXT_IS_ABSENT = 134,
+    SECURITY_TEXT_IS_ABSENT,
     /** Barcode read with errors. */
-    BARCODE_WAS_READ_WITH_ERRORS = 140,
+    BARCODE_WAS_READ_WITH_ERRORS,
     /** Barcode data format error. */
-    BARCODE_DATA_FORMAT_ERROR = 141,
+    BARCODE_DATA_FORMAT_ERROR,
     /** Barcode size parameters error. */
-    BARCODE_SIZE_PARAMS_ERROR = 142,
+    BARCODE_SIZE_PARAMS_ERROR,
     /** Not all barcodes read. */
-    NOT_ALL_BARCODES_READ = 143,
+    NOT_ALL_BARCODES_READ,
     /** Glares in barcode area. */
-    GLARES_IN_BARCODE_AREA = 144,
-    CHD_NO_CERTIFICATE_FOR_DIGITAL_SIGNATURE_CHECK = 145,
+    GLARES_IN_BARCODE_AREA,
+    CHD_NO_CERTIFICATE_FOR_DIGITAL_SIGNATURE_CHECK,
     /** Portraits differ. */
-    PORTRAIT_COMPARISON_PORTRAITS_DIFFER = 150,
+    PORTRAIT_COMPARISON_PORTRAITS_DIFFER,
     /** No reply from portrait comparison service. */
-    PORTRAIT_COMPARISON_NO_SERVICE_REPLY = 151,
+    PORTRAIT_COMPARISON_NO_SERVICE_REPLY,
     /** Portrait comparison service error. */
-    PORTRAIT_COMPARISON_SERVICE_ERROR = 152,
+    PORTRAIT_COMPARISON_SERVICE_ERROR,
     /** Not enough images. */
-    PORTRAIT_COMPARISON_NOT_ENOUGH_IMAGES = 153,
+    PORTRAIT_COMPARISON_NOT_ENOUGH_IMAGES,
     /** No image from camera. */
-    PORTRAIT_COMPARISON_NO_LIVE_PHOTO = 154,
+    PORTRAIT_COMPARISON_NO_LIVE_PHOTO,
     /** No license on portrait comparison service. */
-    PORTRAIT_COMPARISON_NO_SERVICE_LICENSE = 155,
+    PORTRAIT_COMPARISON_NO_SERVICE_LICENSE,
     /** No portraits detected */
-    PORTRAIT_COMPARISON_NO_PORTRAIT_DETECTED = 156,
+    PORTRAIT_COMPARISON_NO_PORTRAIT_DETECTED,
     /** Unsuitable light conditions. */
-    MOBILE_IMAGES_UNSUITABLE_LIGHT_CONDITIONS = 160,
+    MOBILE_IMAGES_UNSUITABLE_LIGHT_CONDITIONS,
     /** No difference in visible and UV mobile images. Possible UV torch malfunction. */
-    MOBILE_IMAGES_WHITE_UV_NO_DIFFERENCE = 161,
+    MOBILE_IMAGES_WHITE_UV_NO_DIFFERENCE,
     /** Fingerprints comparison mismatch. */
-    FINGERPRINTS_COMPARISON_MISMATCH = 170,
+    FINGERPRINTS_COMPARISON_MISMATCH,
     /** Face isn't detected. */
-    HOLO_PHOTO_FACE_NOT_DETECTED = 180,
+    HOLO_PHOTO_FACE_NOT_DETECTED,
     /** Face comparison failed. */
-    HOLO_PHOTO_FACE_COMPARISON_FAILED = 181,
+    HOLO_PHOTO_FACE_COMPARISON_FAILED,
     /** Glare in center absent. */
-    HOLO_PHOTO_FACE_GLARE_IN_CENTER_ABSENT = 182,
+    HOLO_PHOTO_FACE_GLARE_IN_CENTER_ABSENT,
     /** Hologram element shape error. */
-    HOLO_ELEMENT_SHAPE_ERROR = 183,
+    HOLO_ELEMENT_SHAPE_ERROR,
     /** Algorithm steps error. */
-    ALGORITHM_STEPS_ERROR = 184,
+    ALGORITHM_STEPS_ERROR,
     /** Hologram areas not loaded. */
-    HOLO_AREAS_NOT_LOADED = 185,
+    HOLO_AREAS_NOT_LOADED,
     /** Hologram check finished by time out. */
-    FINISHED_BY_TIMEOUT = 186,
-    HOLO_PHOTO_DOCUMENT_OUTSIDE_FRAME = 187,
-    LIVENESS_DEPTH_CHECK_FAILED = 190,
+    FINISHED_BY_TIMEOUT,
+    HOLO_PHOTO_DOCUMENT_OUTSIDE_FRAME,
+    LIVENESS_DEPTH_CHECK_FAILED,
     /** Hologram check finished by time out. */
-    MRZ_QUALITY_WRONG_SYMBOL_POSITION = 200,
+    MRZ_QUALITY_WRONG_SYMBOL_POSITION,
     /** Wrong background. */
-    MRZ_QUALITY_WRONG_BACKGROUND = 201,
-    MRZ_QUALITY_WRONG_MRZ_WIDTH = 202,
-    MRZ_QUALITY_WRONG_MRZ_HEIGHT = 203,
-    MRZ_QUALITY_WRONG_LINE_POSITION = 204,
-    MRZ_QUALITY_WRONG_FONT_TYPE = 205,
-    OCR_QUALITY_TEXT_POSITION = 220,
-    OCR_QUALITY_INVALID_FONT = 221,
-    OCR_QUALITY_INVALID_BACKGROUND = 222,
-    LAS_INK_INVALID_LINES_FREQUENCY = 230,
-    DOC_LIVENESS_DOCUMENT_NOT_LIVE = 238,
-    CHD_DOC_LIVENESS_BLACK_AND_WHITE_COPY_DETECTED = 239,
+    MRZ_QUALITY_WRONG_BACKGROUND,
+    MRZ_QUALITY_WRONG_MRZ_WIDTH,
+    MRZ_QUALITY_WRONG_MRZ_HEIGHT,
+    MRZ_QUALITY_WRONG_LINE_POSITION,
+    MRZ_QUALITY_WRONG_FONT_TYPE,
+    OCR_QUALITY_TEXT_POSITION,
+    OCR_QUALITY_INVALID_FONT,
+    OCR_QUALITY_INVALID_BACKGROUND,
+    LAS_INK_INVALID_LINES_FREQUENCY,
+    DOC_LIVENESS_DOCUMENT_NOT_LIVE,
+    CHD_DOC_LIVENESS_BLACK_AND_WHITE_COPY_DETECTED,
     /** Traces of an electronic device were found in the image. */
-    DOC_LIVENESS_ELECTRONIC_DEVICE_DETECTED = 240,
+    DOC_LIVENESS_ELECTRONIC_DEVICE_DETECTED,
     /** Invalid barcode background. */
-    DOC_LIVENESS_INVALID_BARCODE_BACKGROUND = 241,
+    DOC_LIVENESS_INVALID_BARCODE_BACKGROUND,
     /**  Virtual camera was detected. */
-    DOC_LIVENESS_VIRTUAL_CAMERA_DETECTED = 242,
-    ICAO_IDB_BASE_32_ERROR = 243,
-    ICAO_IDB_ZIPPED_ERROR = 244,
-    ICAO_IDB_MESSAGE_ZONE_EMPTY = 245,
-    ICAO_IDB_SIGNATURE_MUST_BE_PRESENT = 246,
-    ICAO_IDB_SIGNATURE_MUST_NOT_BE_PRESENT = 247,
-    ICAO_IDB_CERTIFICATE_MUST_NOT_BE_PRESENT = 248,
+    DOC_LIVENESS_VIRTUAL_CAMERA_DETECTED,
+    ICAO_IDB_BASE_32_ERROR,
+    ICAO_IDB_ZIPPED_ERROR,
+    ICAO_IDB_MESSAGE_ZONE_EMPTY,
+    ICAO_IDB_SIGNATURE_MUST_BE_PRESENT,
+    ICAO_IDB_SIGNATURE_MUST_NOT_BE_PRESENT,
+    ICAO_IDB_CERTIFICATE_MUST_NOT_BE_PRESENT,
     /** Incorrect object color. */
-    INCORRECT_OBJECT_COLOR = 250,
-    PROPERTY_NO_SIGNATURE = 260,
-    PROPERTY_TEXT_AS_SIGNATURE = 261,
-    PROPERTY_FINGERPRINT_AS_SIGNATURE = 262,
-    PROPERTY_DOCUMENT_DAMAGED = 263,
-    PROPERTY_DOCUMENT_CANCELLED = 264,
+    INCORRECT_OBJECT_COLOR,
+    PROPERTY_NO_SIGNATURE,
+    PROPERTY_TEXT_AS_SIGNATURE,
+    PROPERTY_FINGERPRINT_AS_SIGNATURE,
+    PROPERTY_DOCUMENT_DAMAGED,
+    PROPERTY_DOCUMENT_CANCELLED,
 }

@@ -1,6 +1,7 @@
 import { exec } from "../../internal/bridge";
 
 export const ImageQualityCheckType = {
+    UNKNOWN: -1,
     IMAGE_GLARES: 0,
     IMAGE_FOCUS: 1,
     IMAGE_RESOLUTION: 2,

@@ -1,6 +1,7 @@
 import { exec } from "../../internal/bridge";
 
 export const LDSParsingErrorCodes = {
+    UNKNOWN: -1,
     OK: 0x00000001,
     ASN_INCORRECT_DATA: 0x80000001,
     ASN_NOT_ENOUGH_DATA: 0x80000002,

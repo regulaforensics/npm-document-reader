@@ -259,57 +259,62 @@ export declare class Functionality {
 }
 
 export declare enum CameraPosition {
-    UNSPECIFIED = 0,
-    BACK = 1,
-    FRONT = 2,
+    UNKNOWN,
+    UNSPECIFIED,
+    BACK,
+    FRONT,
 }
 
 export declare enum CaptureMode {
+    UNKNOWN,
     /** A flow of frames is taken for recognition right after a scenario is started. */
-    AUTO = 0,
+    AUTO,
     /** A flow of frames is taken for recognition right after the Capture button is pushed. */
-    CAPTURE_VIDEO = 1,
+    CAPTURE_VIDEO,
     /** A single frame is taken for recognition right after the Capture button is pushed. */
-    CAPTURE_FRAME = 2,
+    CAPTURE_FRAME,
 }
 
 export declare enum CameraMode {
-    AUTO = 0,
-    CAMERA1 = 1,
-    CAMERA2 = 2,
+    UNKNOWN,
+    AUTO,
+    CAMERA1,
+    CAMERA2,
 }
 
 export declare enum CaptureSessionPreset {
+    UNKNOWN,
     /** An AVCaptureSession preset suitable for low quality output. */
-    LOW = 0,
+    LOW,
     /** An AVCaptureSession preset suitable for medium quality output. */
-    MEDIUM = 1,
+    MEDIUM,
     /** An AVCaptureSession preset suitable for high quality video and audio output. */
-    HIGH = 2,
+    HIGH,
     /** An AVCaptureSession preset suitable for high resolution photo quality output. */
-    PHOTO = 3,
+    PHOTO,
     /**
      * An AVCaptureSession preset indicating that the formats of the session's
      * inputs are being given priority.
      */
-    INPUT_PRIORITY = 4,
+    INPUT_PRIORITY,
     /** An AVCaptureSession preset suitable for 1280x720 video output. */
-    PRESET_1280x720 = 6,
+    PRESET_1280x720,
     /** An AVCaptureSession preset suitable for 1920x1080 video output. */
-    PRESET_1920x1080 = 7,
+    PRESET_1920x1080,
     /** An AVCaptureSession preset suitable for 3840x2160 (UHD 4K) video output. */
-    PRESET_3840x2160 = 8,
+    PRESET_3840x2160,
     /** An AVCaptureSession preset producing 960x540 Apple iFrame video and audio content. */
-    FRAME_960x540 = 9,
+    FRAME_960x540,
     /** An AVCaptureSession preset producing 1280x720 Apple iFrame video and audio content. */
-    FRAME_1280x720 = 10,
+    FRAME_1280x720,
     /** An AVCaptureSession preset suitable for 640x480 video output. */
-    PRESET_640x480 = 12,
+    PRESET_640x480,
     /** An AVCaptureSession preset suitable for 352x288 video output. */
-    PRESET_352x288 = 13,
+    PRESET_352x288,
 }
 
 export declare enum DocReaderFrame {
+    UNKNOWN = "",
     /** Size of the frame depends on the scenario, that means default values are used. */
     SCENARIO_DEFAULT = "id1",
     /** Full frame. */

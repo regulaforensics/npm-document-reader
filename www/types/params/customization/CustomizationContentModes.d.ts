@@ -13,29 +13,30 @@ export declare class CustomizationContentModes {
  * Clone of iOS native enum `UIViewContentMode`
  */
 export declare enum ViewContentMode {
-    SCALE_TO_FILL = 0,
+    UNKNOWN,
+    SCALE_TO_FILL,
     /**
      * Contents scaled to fit with fixed aspect. remainder is transparent.
      */
-    SCALE_ASPECT_FIT = 1,
+    SCALE_ASPECT_FIT,
     /**
      * Contents scaled to fill with fixed aspect. some portion of content may be clipped.
      */
-    SCALE_ASPECT_FILL = 2,
+    SCALE_ASPECT_FILL,
     /**
      * redraw on bounds change (calls -setNeedsDisplay).
      */
-    REDRAW = 3,
+    REDRAW,
     /**
      * contents remain same size. positioned adjusted.
      */
-    CENTER = 4,
-    TOP = 5,
-    BOTTOM = 6,
-    LEFT = 7,
-    RIGHT = 8,
-    TOP_LEFT = 9,
-    TOP_RIGHT = 10,
-    BOTTOM_LEFT = 11,
-    BOTTOM_RIGHT = 12,
+    CENTER,
+    TOP,
+    BOTTOM,
+    LEFT,
+    RIGHT,
+    TOP_LEFT,
+    TOP_RIGHT,
+    BOTTOM_LEFT,
+    BOTTOM_RIGHT,
 }

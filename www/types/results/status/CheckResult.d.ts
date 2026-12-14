@@ -1,8 +1,9 @@
 export declare enum CheckResult {
+    UNKNOWN,
     /** Check was not passed, the controlled parameter is not permitted. */
-    ERROR = 0,
+    ERROR,
     /** Check was passed, the controlled parameter is permitted. */
-    OK = 1,
+    OK,
     /** Check was not carried out. */
-    WAS_NOT_DONE = 2
+    WAS_NOT_DONE
 }
