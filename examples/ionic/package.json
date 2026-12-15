@@ -20,7 +20,7 @@
     "@ionic/cordova-builders": "^13.0.0",
     "@awesome-cordova-plugins/camera": "^9.6.0",
     "@awesome-cordova-plugins/file": "^9.6.0",
-    "@regulaforensics/document-reader": "9.12.1519-rc",
+    "@regulaforensics/document-reader": "9.12.1520-rc",
     "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3922-rc",
     "@regulaforensics/document-reader-btdevice": "9.12.255-rc",
     "cordova": "^13.0.0",
