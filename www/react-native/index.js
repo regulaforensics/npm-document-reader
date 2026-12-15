@@ -283,7 +283,7 @@ export {
 import { EPassportDataGroups } from './params/rfid_scenario/EPassportDataGroups';
 import { EIDDataGroups } from './params/rfid_scenario/EIDDataGroups';
 import { DTCDataGroup } from './params/rfid_scenario/DTCDataGroup';
-import { RFIDScenario, RFIDAuthenticationProcedureType, RFIDPasswordType, RFIDAccessControl, RFIDSDKProfilerType, RFIDTerminalType, SignManagementAction, RFIDReadingBufferSize } from './params/rfid_scenario/RFIDScenario';
+import { RFIDScenario, RFIDAuthenticationProcedureType, RFIDPasswordType, RFIDAccessControl, RFIDSDKProfilerType, RFIDTerminalType, SignManagementAction, RFIDReadingBufferSize, NFCPollingOption } from './params/rfid_scenario/RFIDScenario';
 import { EDLDataGroups } from './params/rfid_scenario/EDLDataGroups';
 export {
     EPassportDataGroups,
@@ -297,6 +297,7 @@ export {
     RFIDTerminalType,
     SignManagementAction,
     RFIDReadingBufferSize,
+    NFCPollingOption,
     EDLDataGroups,
 };
 

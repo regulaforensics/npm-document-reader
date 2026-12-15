@@ -58,10 +58,18 @@ export declare class RFIDScenario {
     independentSODStatus?: boolean;
     readUser?: boolean;
     readingBuffer?: RFIDReadingBufferSize;
+    /**
+     * Polling options for a native NFC session.
+     *
+     * Default: `[NFCPollingOption.ISO14443]`.
+     *
+     * iOS only.
+     */
+    nfcPollingOptions?: NFCPollingOption[];
     onlineTAToSignDataType?: number;
     defaultReadingBufferSize: number;
     signManagementAction?: SignManagementAction;
-    /** @deprecated Not used anymore */
+    /** @deprecated The SDK always uses `RFIDSDKProfilerType.DOC_9303_LDS_PKI_MAINTENANCE`. */
     profilerType?: RFIDSDKProfilerType;
     authProcType?: RFIDAuthenticationProcedureType;
     baseSMProcedure?: AccessControlProcedureType;
@@ -130,6 +138,17 @@ export declare enum RFIDSDKProfilerType {
     DOC_9303_EDITION_2006,
     /** LDS and PKI Maintenance, v2.0, May 21, 2014. */
     DOC_9303_LDS_PKI_MAINTENANCE,
+}
+
+export declare enum NFCPollingOption {
+    /** Will be returned if getByValue if a non-existent was passed. */
+    UNKNOWN,
+    /** Supports both Type A and B modulation. */
+    ISO14443,
+    ISO15693,
+    ISO18092,
+    /** Tags with Password Authenticated Connection Establishment (PACE) support. */
+    PACE,
 }
 
 export declare enum RFIDTerminalType {

@@ -435,6 +435,8 @@ class ScannerConfig {
     livePortrait
     extPortrait
     cameraId
+    cameraRotationAngle
+    usbCameraMirrorPreview
 
     constructor(scenario, onlineProcessingConfig) {
         this.scenario = scenario
@@ -461,6 +463,8 @@ class ScannerConfig {
         result.livePortrait = jsonObject["livePortrait"]
         result.extPortrait = jsonObject["extPortrait"]
         result.cameraId = jsonObject["cameraId"]
+        result.cameraRotationAngle = jsonObject["cameraRotationAngle"]
+        result.usbCameraMirrorPreview = jsonObject["usbCameraMirrorPreview"]
 
         return result
     }
@@ -472,6 +476,8 @@ class ScannerConfig {
             "livePortrait": this.livePortrait,
             "extPortrait": this.extPortrait,
             "cameraId": this.cameraId,
+            "cameraRotationAngle": this.cameraRotationAngle,
+            "usbCameraMirrorPreview": this.usbCameraMirrorPreview,
         }
     }
 }
@@ -587,6 +593,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   MRZFormat: () => (/* reexport safe */ _params_process_params_ProcessParams__WEBPACK_IMPORTED_MODULE_80__.MRZFormat),
 /* harmony export */   MeasureSystem: () => (/* reexport safe */ _params_process_params_ProcessParams__WEBPACK_IMPORTED_MODULE_80__.MeasureSystem),
 /* harmony export */   MrzDetectionModes: () => (/* reexport safe */ _params_process_params_ProcessParams__WEBPACK_IMPORTED_MODULE_80__.MrzDetectionModes),
+/* harmony export */   NFCPollingOption: () => (/* reexport safe */ _params_rfid_scenario_RFIDScenario__WEBPACK_IMPORTED_MODULE_101__.NFCPollingOption),
 /* harmony export */   NameSpaceMDL: () => (/* reexport safe */ _mdl_NameSpaceMDL__WEBPACK_IMPORTED_MODULE_114__.NameSpaceMDL),
 /* harmony export */   OcclusionCheckParams: () => (/* reexport safe */ _params_process_params_OcclusionCheckParams__WEBPACK_IMPORTED_MODULE_82__.OcclusionCheckParams),
 /* harmony export */   OnlineMode: () => (/* reexport safe */ _config_OnlineProcessingConfig__WEBPACK_IMPORTED_MODULE_1__.OnlineMode),
@@ -2771,6 +2778,7 @@ const CameraMode = {
     AUTO: 0,
     CAMERA1: 1,
     CAMERA2: 2,
+    CAMERA_EXTERNAL_USB: 3,
 };
 
 const CaptureSessionPreset = {
@@ -6518,6 +6526,7 @@ class EPassportDataGroups {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   NFCPollingOption: () => (/* binding */ NFCPollingOption),
 /* harmony export */   RFIDAccessControl: () => (/* binding */ RFIDAccessControl),
 /* harmony export */   RFIDAuthenticationProcedureType: () => (/* binding */ RFIDAuthenticationProcedureType),
 /* harmony export */   RFIDPasswordType: () => (/* binding */ RFIDPasswordType),
@@ -6783,6 +6792,12 @@ class RFIDScenario {
         this._set({ "readingBuffer": val });
     }
 
+    get nfcPollingOptions() { return this._nfcPollingOptions; }
+    set nfcPollingOptions(val) {
+        this._nfcPollingOptions = val;
+        this._set({ "nfcPollingOptions": val });
+    }
+
     get onlineTAToSignDataType() { return this._onlineTAToSignDataType; }
     set onlineTAToSignDataType(val) {
         this._onlineTAToSignDataType = val;
@@ -6959,6 +6974,7 @@ class RFIDScenario {
         result._independentSODStatus = jsonObject["independentSODStatus"];
         result._readUser = jsonObject["readUser"];
         result._readingBuffer = jsonObject["readingBuffer"];
+        result._nfcPollingOptions = jsonObject["nfcPollingOptions"];
         result._onlineTAToSignDataType = jsonObject["onlineTAToSignDataType"];
         result._defaultReadingBufferSize = jsonObject["defaultReadingBufferSize"];
         result._signManagementAction = jsonObject["signManagementAction"];
@@ -7029,6 +7045,7 @@ class RFIDScenario {
             "independentSODStatus": this.independentSODStatus,
             "readUser": this.readUser,
             "readingBuffer": this.readingBuffer,
+            "nfcPollingOptions": this.nfcPollingOptions,
             "onlineTAToSignDataType": this.onlineTAToSignDataType,
             "defaultReadingBufferSize": this.defaultReadingBufferSize,
             "signManagementAction": this.signManagementAction,
@@ -7086,6 +7103,14 @@ const RFIDSDKProfilerType = {
     UNKNOWN: -1,
     DOC_9303_EDITION_2006: 1,
     DOC_9303_LDS_PKI_MAINTENANCE: 2
+};
+
+const NFCPollingOption = {
+    UNKNOWN: -1,
+    ISO14443: 0x1,
+    ISO15693: 0x2,
+    ISO18092: 0x4,
+    PACE: 0x8
 };
 
 const RFIDTerminalType = {
