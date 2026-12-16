@@ -280,6 +280,8 @@ export declare enum CameraMode {
     AUTO,
     CAMERA1,
     CAMERA2,
+    /** External USB Camera API. */
+    CAMERA_EXTERNAL_USB,
 }
 
 export declare enum CaptureSessionPreset {

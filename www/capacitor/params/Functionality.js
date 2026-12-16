@@ -338,6 +338,7 @@ export const CameraMode = {
     AUTO: 0,
     CAMERA1: 1,
     CAMERA2: 2,
+    CAMERA_EXTERNAL_USB: 3,
 };
 
 export const CaptureSessionPreset = {
