@@ -7,8 +7,8 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/document-reader": "9.12.1528-rc",
-    "@regulaforensics/document-reader-core-fullauthrfid": "9.11.3860",
+    "@regulaforensics/document-reader": "9.12.1529-rc",
+    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3952-rc",
     "@regulaforensics/document-reader-btdevice": "9.11.245",
     "react-native-fs": "^2.20.0",
     "react-native-image-picker": "^8.3.0",
