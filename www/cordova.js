@@ -1030,7 +1030,7 @@ class DocumentReader {
     }
 
     resetConfiguration() {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("resetConfiguration", []);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("resetConfiguration", []);
         this._functionality = new _params_Functionality__WEBPACK_IMPORTED_MODULE_90__.Functionality();
         this._processParams = new _params_process_params_ProcessParams__WEBPACK_IMPORTED_MODULE_80__.ProcessParams();
         this._customization = new _params_customization_Customization__WEBPACK_IMPORTED_MODULE_97__.Customization();
@@ -1038,11 +1038,11 @@ class DocumentReader {
     }
 
     set onCustomButtonTapped(completion) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setCustomButtonTappedCompletion)(completion);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setCustomButtonTappedCompletion)(completion);
     }
 
     set videoEncoderCompletion(completion) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setVideoEncoderCompletion)(completion);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setVideoEncoderCompletion)(completion);
     }
 
     async initialize(config) {
@@ -1057,17 +1057,17 @@ class DocumentReader {
     }
 
     deinitializeReader() {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("deinitializeReader", []);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("deinitializeReader", []);
     }
 
     async prepareDatabase(databaseID, prepareCompletion) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderPrepareCompletion)(prepareCompletion);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderPrepareCompletion)(prepareCompletion);
         var response = await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("prepareDatabase", [databaseID]);
         return this._successOrErrorFromJson(response);
     }
 
     async runAutoUpdate(databaseID, prepareCompletion) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderPrepareCompletion)(prepareCompletion);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderPrepareCompletion)(prepareCompletion);
         var response = await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("runAutoUpdate", [databaseID]);
         return this._successOrErrorFromJson(response);
     }
@@ -1086,29 +1086,29 @@ class DocumentReader {
     }
 
     startNewPage() {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("startNewPage", []);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("startNewPage", []);
     }
 
     startNewSession() {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("startNewSession", []);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("startNewSession", []);
     }
 
     clearLastPage() {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("clearLastPage", []);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("clearLastPage", []);
     }
 
     scan(config, completion) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderCompletion)(completion);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderCompletion)(completion);
         (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("scan", [config.toJson()]);
     }
 
     startScanner(config, completion) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderCompletion)(completion);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderCompletion)(completion);
         (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("startScanner", [config.toJson()]);
     }
 
     recognize(config, completion) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderCompletion)(completion);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDocumentReaderCompletion)(completion);
         (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("recognize", [config.toJson()]);
     }
 
@@ -1135,19 +1135,19 @@ class DocumentReader {
     }
 
     stopScanner() {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("stopScanner", []);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("stopScanner", []);
     }
 
     stopRFIDReader() {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("stopRFIDReader", []);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("stopRFIDReader", []);
     }
 
     addPKDCertificates(certificates) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("addPKDCertificates", [certificates.map(item => item.toJson())]);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("addPKDCertificates", [certificates.map(item => item.toJson())]);
     }
 
     clearPKDCertificates() {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("clearPKDCertificates", []);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("clearPKDCertificates", []);
     }
 
     async setTCCParams(params) {
@@ -1170,7 +1170,7 @@ class DocumentReader {
     }
 
     endBackendTransaction() {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("endBackendTransaction", []);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("endBackendTransaction", []);
     }
 
     async readMDL(type, retrieval) {
@@ -1281,7 +1281,7 @@ class DocumentReader {
     }
 
     _setRfidSessionStatus(status) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setRfidSessionStatus", [status]);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setRfidSessionStatus", [status]);
     }
 
     async _getTag() {
@@ -1289,7 +1289,7 @@ class DocumentReader {
     }
 
     _setTag(tag) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setTag", [tag]);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setTag", [tag]);
     }
 
     async _getTenant() {
@@ -1297,7 +1297,7 @@ class DocumentReader {
     }
 
     _setTenant(tenant) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setTenant", [tenant]);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setTenant", [tenant]);
     }
 
     async _getEnv() {
@@ -1305,7 +1305,7 @@ class DocumentReader {
     }
 
     _setEnv(env) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setEnv", [env]);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setEnv", [env]);
     }
 
     async _getLocale() {
@@ -1313,11 +1313,11 @@ class DocumentReader {
     }
 
     _setLocale(locale) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setLocale", [locale]);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setLocale", [locale]);
     }
 
     _setLocalizationDictionary(dictionary) {
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setLocalizationDictionary", [dictionary]);
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)("setLocalizationDictionary", [dictionary]);
     }
 }
 
@@ -12947,17 +12947,17 @@ class TccParams {
 /******/ 	});
 /************************************************************************/
 /******/ 	// The module cache
-/******/ 	const __webpack_module_cache__ = {};
+/******/ 	var __webpack_module_cache__ = {};
 /******/ 	
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
 /******/ 		// Check if module is in cache
-/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
 /******/ 		if (cachedModule !== undefined) {
 /******/ 			return cachedModule.exports;
 /******/ 		}
 /******/ 		// Create a new module (and put it into the cache)
-/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
 /******/ 			// no module.id needed
 /******/ 			// no module.loaded needed
 /******/ 			exports: {}
@@ -12966,7 +12966,7 @@ class TccParams {
 /******/ 		// Execute the module function
 /******/ 		if (!(moduleId in __webpack_modules__)) {
 /******/ 			delete __webpack_module_cache__[moduleId];
-/******/ 			const e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			var e = new Error("Cannot find module '" + moduleId + "'");
 /******/ 			e.code = 'MODULE_NOT_FOUND';
 /******/ 			throw e;
 /******/ 		}
@@ -12992,9 +12992,7 @@ class TccParams {
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
 /******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = (exports) => {
-/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
-/******/ 	};
+/******/ 	__webpack_require__.r = (exports) => (Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } }));
 /******/ 	
 /************************************************************************/
 /******/ 	
