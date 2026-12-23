@@ -6,6 +6,8 @@ export class ScannerConfig {
     livePortrait
     extPortrait
     cameraId
+    cameraRotationAngle
+    usbCameraMirrorPreview
 
     constructor(scenario, onlineProcessingConfig) {
         this.scenario = scenario
@@ -32,6 +34,8 @@ export class ScannerConfig {
         result.livePortrait = jsonObject["livePortrait"]
         result.extPortrait = jsonObject["extPortrait"]
         result.cameraId = jsonObject["cameraId"]
+        result.cameraRotationAngle = jsonObject["cameraRotationAngle"]
+        result.usbCameraMirrorPreview = jsonObject["usbCameraMirrorPreview"]
 
         return result
     }
@@ -43,6 +47,8 @@ export class ScannerConfig {
             "livePortrait": this.livePortrait,
             "extPortrait": this.extPortrait,
             "cameraId": this.cameraId,
+            "cameraRotationAngle": this.cameraRotationAngle,
+            "usbCameraMirrorPreview": this.usbCameraMirrorPreview,
         }
     }
 }

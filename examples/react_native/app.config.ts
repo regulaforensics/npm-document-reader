@@ -25,7 +25,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         'D2760000850101',
       ]
     },
-    entitlements: { 'com.apple.developer.nfc.readersession.formats': ['TAG'] },
+    entitlements: { 'com.apple.developer.nfc.readersession.formats': ['TAG', 'PACE'] },
     appleTeamId: ''
   },
   android: {

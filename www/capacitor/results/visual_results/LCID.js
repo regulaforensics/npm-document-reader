@@ -1,6 +1,7 @@
 import { exec } from "../../internal/bridge";
 
 export const LCID = {
+    UNKNOWN: -1,
     LATIN: 0,
     ABKHAZIAN_CYRILLIC: 10011,
     AFRIKAANS: 1078,

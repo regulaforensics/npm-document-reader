@@ -247,6 +247,12 @@ export class RFIDScenario {
         this._set({ "readingBuffer": val });
     }
 
+    get nfcPollingOptions() { return this._nfcPollingOptions; }
+    set nfcPollingOptions(val) {
+        this._nfcPollingOptions = val;
+        this._set({ "nfcPollingOptions": val });
+    }
+
     get onlineTAToSignDataType() { return this._onlineTAToSignDataType; }
     set onlineTAToSignDataType(val) {
         this._onlineTAToSignDataType = val;
@@ -423,6 +429,7 @@ export class RFIDScenario {
         result._independentSODStatus = jsonObject["independentSODStatus"];
         result._readUser = jsonObject["readUser"];
         result._readingBuffer = jsonObject["readingBuffer"];
+        result._nfcPollingOptions = jsonObject["nfcPollingOptions"];
         result._onlineTAToSignDataType = jsonObject["onlineTAToSignDataType"];
         result._defaultReadingBufferSize = jsonObject["defaultReadingBufferSize"];
         result._signManagementAction = jsonObject["signManagementAction"];
@@ -493,6 +500,7 @@ export class RFIDScenario {
             "independentSODStatus": this.independentSODStatus,
             "readUser": this.readUser,
             "readingBuffer": this.readingBuffer,
+            "nfcPollingOptions": this.nfcPollingOptions,
             "onlineTAToSignDataType": this.onlineTAToSignDataType,
             "defaultReadingBufferSize": this.defaultReadingBufferSize,
             "signManagementAction": this.signManagementAction,
@@ -550,6 +558,14 @@ export const RFIDSDKProfilerType = {
     UNKNOWN: -1,
     DOC_9303_EDITION_2006: 1,
     DOC_9303_LDS_PKI_MAINTENANCE: 2
+};
+
+export const NFCPollingOption = {
+    UNKNOWN: -1,
+    ISO14443: 0x1,
+    ISO15693: 0x2,
+    ISO18092: 0x4,
+    PACE: 0x8
 };
 
 export const RFIDTerminalType = {

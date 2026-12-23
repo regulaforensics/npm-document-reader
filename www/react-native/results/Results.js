@@ -295,6 +295,7 @@ export class Results {
 }
 
 export const ProcessingFinishedStatus = {
+    UNKNOWN: -1,
     NOT_READY: 0,
     READY: 1,
     TIMEOUT: 2
@@ -349,6 +350,6 @@ export const ResultType = {
     RFID_ORIGINAL_GRAPHICS: 105,
     RFID_DTC_VC: 109,
     MDL_PARSED_RESPONSE: 121,
-    VDS_NC: 124,
+    VDSNC: 124,
     VDS: 125,
 };

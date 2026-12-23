@@ -38,6 +38,16 @@ export declare class ScannerConfig {
      */
     cameraId?: number;
 
+    /**
+     * Android only.
+     */
+    cameraRotationAngle?: number;
+
+    /**
+     * Android only.
+     */
+    usbCameraMirrorPreview?: boolean;
+
     constructor(scenario: Scenario, onlineProcessingConfig: OnlineProcessingConfig);
 
     /**

@@ -1,4 +1,4 @@
-import { DocumentReader, DocReaderAction, FieldType, GraphicFieldType, InitConfig, RecognizeConfig, ResultType, RFIDConfig, ScannerConfig, Scenario, Results, DocReaderException, DocReaderScenario } from '@regulaforensics/document-reader'
+import { DocumentReader, DocReaderAction, FieldType, GraphicFieldType, InitConfig, RecognizeConfig, ResultType, RFIDConfig, ScannerConfig, Scenario, Results, DocReaderException, DocReaderScenario, NFCPollingOption } from '@regulaforensics/document-reader'
 import { loadAsset, pickImage } from '../index'
 import { initializeWithBTDevice, setupBTDevice, useBtDevice } from './extra/bt_device'
 import { useRfidSelfHostedUI, rfidSelfHostedUI } from './extra/custom_rfid'
@@ -12,6 +12,7 @@ export async function init() {
   if (!await initialize()) return
   setScenarios(documentReader.availableScenarios)
   setCanRfid(await documentReader.isRFIDAvailableForUse())
+  documentReader.rfidScenario.nfcPollingOptions = [NFCPollingOption.ISO14443, NFCPollingOption.PACE]
   setStatus("Ready")
 }
 

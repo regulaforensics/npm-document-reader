@@ -283,7 +283,7 @@ export {
 import { EPassportDataGroups } from './params/rfid_scenario/EPassportDataGroups';
 import { EIDDataGroups } from './params/rfid_scenario/EIDDataGroups';
 import { DTCDataGroup } from './params/rfid_scenario/DTCDataGroup';
-import { RFIDScenario, RFIDAuthenticationProcedureType, RFIDPasswordType, RFIDAccessControl, RFIDSDKProfilerType, RFIDTerminalType, SignManagementAction, RFIDReadingBufferSize } from './params/rfid_scenario/RFIDScenario';
+import { RFIDScenario, RFIDAuthenticationProcedureType, RFIDPasswordType, RFIDAccessControl, RFIDSDKProfilerType, RFIDTerminalType, SignManagementAction, RFIDReadingBufferSize, NFCPollingOption } from './params/rfid_scenario/RFIDScenario';
 import { EDLDataGroups } from './params/rfid_scenario/EDLDataGroups';
 export {
     EPassportDataGroups,
@@ -297,6 +297,7 @@ export {
     RFIDTerminalType,
     SignManagementAction,
     RFIDReadingBufferSize,
+    NFCPollingOption,
     EDLDataGroups,
 };
 
@@ -619,8 +620,8 @@ export class DocumentReader {
 
     async retrieveData(retrieval, options) {
         var func = "startRetrieveData";
-        if (options?.withoutUI == MDLDeviceRetrieval.NFC) func = "engageDeviceNFC";
-        if (options?.withoutUI == MDLDeviceRetrieval.BLE) func = "engageDeviceBLE";
+        if (options?.withoutUI == MDLDeviceRetrieval.NFC) func = "retrieveDataNFC";
+        if (options?.withoutUI == MDLDeviceRetrieval.BLE) func = "retrieveDataBLE";
 
         var response = await exec(func, [retrieval.toJson(), options?.engagement?.toJson()]);
         var jsonObject = JSON.parse(response);

@@ -1,28 +1,28 @@
 export declare enum ImageQualityCheckType {
     /** Will be returned if a non-existent value was passed. */
-    UNKNOWN = -1,
+    UNKNOWN,
     /** Glares presence check. */
-    IMAGE_GLARES = 0,
+    IMAGE_GLARES,
     /** Focus quality check. */
-    IMAGE_FOCUS = 1,
+    IMAGE_FOCUS,
     /** Image resolution check. */
-    IMAGE_RESOLUTION = 2,
+    IMAGE_RESOLUTION,
     /** Image colorness check. */
-    IMAGE_COLORNESS = 3,
+    IMAGE_COLORNESS,
     /** Image perspective check, i.e. the deviation of the corners of the document from the value of 90 degrees is checked. */
-    PERSPECTIVE = 4,
+    PERSPECTIVE,
     /** Image quality check if the whole document page is completely within the image. */
-    BOUNDS = 5,
+    BOUNDS,
     /** Image moire check. */
-    SCREEN_CAPTURE = 6,
+    SCREEN_CAPTURE,
     /** Portrait image check. */
-    PORTRAIT = 7,
+    PORTRAIT,
     /** Handwritten image check. */
-    HANDWRITTEN = 8,
+    HANDWRITTEN,
     /** Signals whether the document image is bright enough. */
-    BRIGHTNESS = 9,
+    BRIGHTNESS,
     /** Document occlusion check. */
-    OCCLUSION = 10
+    OCCLUSION
 }
 
 export declare namespace ImageQualityCheckType {

@@ -273,7 +273,7 @@ export {
 import { EPassportDataGroups } from './params/rfid_scenario/EPassportDataGroups';
 import { EIDDataGroups } from './params/rfid_scenario/EIDDataGroups';
 import { DTCDataGroup } from './params/rfid_scenario/DTCDataGroup';
-import { RFIDScenario, RFIDAuthenticationProcedureType, RFIDPasswordType, RFIDAccessControl, RFIDSDKProfilerType, RFIDTerminalType, SignManagementAction, RFIDReadingBufferSize } from './params/rfid_scenario/RFIDScenario';
+import { RFIDScenario, RFIDAuthenticationProcedureType, RFIDPasswordType, RFIDAccessControl, RFIDSDKProfilerType, RFIDTerminalType, SignManagementAction, RFIDReadingBufferSize, NFCPollingOption } from './params/rfid_scenario/RFIDScenario';
 import { EDLDataGroups } from './params/rfid_scenario/EDLDataGroups';
 export {
     EPassportDataGroups,
@@ -287,6 +287,7 @@ export {
     RFIDTerminalType,
     SignManagementAction,
     RFIDReadingBufferSize,
+    NFCPollingOption,
     EDLDataGroups,
 };
 
@@ -631,25 +632,25 @@ export type VideoEncoderCompletion = (filePath: string) => void;
 /** Contains all possible DocumentReaderNotification callback codes */
 export declare enum DocReaderAction {
     /** Processing finished, the results were received */
-    COMPLETE = 0,
+    COMPLETE,
     /** Processing didn't finish, intermediate results may be obtained */
-    PROCESS = 1,
+    PROCESS,
     /** Processing of a page is completed, the next one can be processed */
-    MORE_PAGES_AVAILABLE = 2,
+    MORE_PAGES_AVAILABLE,
     /** Processing was cancelled, incomplete results may be obtained */
-    CANCEL = 3,
+    CANCEL,
     /** An error occurred during processing, incomplete results may be obtained */
-    ERROR = 4,
+    ERROR,
     /** Processing of a hologram is started */
-    PROCESS_WHITE_FLASHLIGHT = 5,
+    PROCESS_WHITE_FLASHLIGHT,
     /** Processing is finished by timeout, intermediate results can be received. Processing finishes due to non-compliance with the image quality requirements */
-    TIMEOUT = 6,
+    TIMEOUT,
     /** Online processing is started */
-    PROCESSING_ON_SERVICE = 7,
+    PROCESSING_ON_SERVICE,
     /** Processing didn't finish, intermediate results may be obtained, UV images may be obtained */
-    PROCESS_WHITE_UV_IMAGES = 102,
+    PROCESS_WHITE_UV_IMAGES,
     /** Processing didn't finish, intermediate results may be obtained, IR images may be obtained */
-    PROCESS_IR_FRAME = 103,
+    PROCESS_IR_FRAME,
 }
 
 export declare namespace DocReaderAction {

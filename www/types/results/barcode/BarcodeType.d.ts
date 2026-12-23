@@ -3,43 +3,43 @@
  */
 export declare enum BarcodeType {
     /** Unknown. */
-    UNKNOWN = 0,
+    UNKNOWN,
     /** One-dimensional barcode, ISO 15417 (ANSI/AIM BC4-1999 Code 128). */
-    BCT_CODE128 = 1,
+    BCT_CODE128,
     /** One-dimensional barcode, ISO 16388 (ANSI/AIM BC1-1995 Code 39). */
-    CODE39 = 2,
+    CODE39,
     /** One-dimensional barcode, EAN8, ISO 15418. */
-    EAN8 = 3,
+    EAN8,
     /** One-dimensional barcode, Interleaved 2 of 5, ISO 16390 (ANSI/AIM BC2-1995 Interleaved 2 of 5). */
-    ITF = 4,
+    ITF,
     /** Two-dimensional barcode, ISO 15438 (AIM USS PDF417). */
-    PDF417 = 5,
+    PDF417,
     /** One-dimensional barcode, Standard 2 of 5 (Industrial). */
-    STF = 6,
+    STF,
     /** One-dimensional barcode, Matrix 2 of 5. */
-    MTF = 7,
+    MTF,
     /** One-dimensional barcode, IATA 2 of 5 (Airline). */
-    IATA = 8,
+    IATA,
     /** One-dimensional barcode, (ANSI/AIM BC3-1995, USS - Codabar). */
-    CODABAR = 9,
+    CODABAR,
     /** One-dimensional barcode, UPC-A. */
-    UPCA = 10,
+    UPCA,
     /** One-dimensional barcode, (ANSI/AIM BC5-1995, USS - Code 93). */
-    CODE93 = 11,
+    CODE93,
     /** One-dimensional barcode, UPC-E. */
-    UPCE = 12,
+    UPCE,
     /** One-dimensional barcode, EAN13, ISO 15418. */
-    EAN13 = 13,
+    EAN13,
     /** Two-dimensional QR barcode. */
-    QRCODE = 14,
+    QRCODE,
     /** Two-dimensional AZTEC barcode. */
-    AZTEC = 15,
+    AZTEC,
     /** Two-dimensional DATAMATRIX barcode. */
-    DATAMATRIX = 16,
+    DATAMATRIX,
     /** One-dimensional barcodes. */
-    ALL_1D = 17,
+    ALL_1D,
     /** One-dimensional barcode, Code 11. */
-    CODE11 = 18,
+    CODE11,
     /** Two-dimensional barcode, JAB Code */
-    JABCODE = 19,
+    JABCODE,
 }

@@ -50,11 +50,13 @@
         <config-file parent="com.apple.developer.nfc.readersession.formats" target="*-Debug.plist">
             <array>
                 <string>TAG</string>
+                <string>PACE</string>
             </array>
         </config-file>
         <config-file parent="com.apple.developer.nfc.readersession.formats" target="*-Release.plist">
             <array>
                 <string>TAG</string>
+                <string>PACE</string>
             </array>
         </config-file>
     </platform>
