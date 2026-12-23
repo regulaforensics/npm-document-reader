@@ -7,9 +7,9 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/document-reader": "9.12.1544-rc",
-    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3998-rc",
-    "@regulaforensics/document-reader-btdevice": "9.12.266-rc",
+    "@regulaforensics/document-reader": "9.11.1549-rc",
+    "@regulaforensics/document-reader-core-fullauthrfid": "9.11.3860",
+    "@regulaforensics/document-reader-btdevice": "9.11.245",
     "@capacitor/cli": "^8.5.2",
     "@capacitor/core": "^8.5.2",
     "@capacitor/ios": "^8.5.2",
