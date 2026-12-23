@@ -1,3 +1,13 @@
+// plugin.xml copies the rules into the Cordova app or into Capacitor's library with the plugins.
+// Capacitor also applies this script to the app, where the file is missing: the app gets the rules from the library.
+val rules = file("src/main/proguard/document-reader/consumer-rules.pro")
+if (rules.exists()) extensions.getByName("android").withGroovyBuilder {
+    "defaultConfig" {
+        "proguardFiles"(rules)
+        "consumerProguardFiles"(rules)
+    }
+}
+
 repositories {
     maven { url = uri("https://maven.regulaforensics.com/RegulaDocumentReader") }
     maven { url = uri("https://maven.regulaforensics.com/RegulaDocumentReader/Beta") }
@@ -7,7 +17,7 @@ repositories {
 
 dependencies {
     //noinspection GradleDependency
-    add("implementation", "com.regula.documentreader:api:9.12.14026") {
+    add("implementation", "com.regula.documentreader:api:9.12.14041") {
         isTransitive = true
     }
 }

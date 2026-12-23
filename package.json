@@ -1,6 +1,6 @@
 {
   "name": "@regulaforensics/document-reader",
-  "version": "9.12.1541-nightly",
+  "version": "9.12.1552-nightly",
   "description": "This is an npm module for Regula Document Reader SDK. It allows you to read various kinds of identification documents using your phone's camera.",
   "main": "www/react-native/index.js",
   "module": "www/capacitor/index.js",
@@ -12,8 +12,25 @@
       "android"
     ]
   },
-  "dependencies": {
-    "@expo/config-plugins": "^10.0.0"
+  "swiftpmConfig": {
+    "name": "document-reader"
+  },
+  "codegenConfig": {
+    "name": "RNDocumentReaderSpec",
+    "type": "modules",
+    "jsSrcsDir": "www/react-native/internal",
+    "android": {
+      "javaPackageName": "com.regula.plugin.document.reader"
+    },
+    "ios": {
+      "modulesProvider": {
+        "RNDocumentReader": "RNDocumentReader"
+      }
+    }
+  },
+  "scripts": {
+    "capacitor:sync:after": "node spm.js",
+    "capacitor:update:after": "node spm.js"
   },
   "keywords": [
     "react",
@@ -28,12 +45,12 @@
   ],
   "author": "RegulaForensics",
   "license": "commercial",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/regulaforensics/npm-trusted-publisher.git"
-  },
   "homepage": "https://mobile.regulaforensics.com",
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/regulaforensics/npm-trusted-publisher.git"
   }
 }

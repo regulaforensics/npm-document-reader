@@ -139,9 +139,10 @@ extension UIColor {
 }
 
 extension UIFont {
-    static func decode(_ it: Any?) -> Self? {
+    // Without a size the current one stays, as on Android: UIFont draws nothing at size 0.
+    static func decode(_ it: Any?, current: UIFont?) -> Self? {
         guard let it = it as? [String: Any], let name = it["name"] as? String else { return nil }
-        return Self(name: name, size: it["size"] as? CGFloat ?? 0)
+        return Self(name: name, size: it["size"] as? CGFloat ?? current?.pointSize ?? UIFont.systemFontSize)
     }
     func encode() -> [String: Any?] {
         return ["name": self.fontName, "size": self.pointSize]

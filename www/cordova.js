@@ -1792,7 +1792,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   exec: () => (/* binding */ exec),
 /* harmony export */   serializeInterface: () => (/* binding */ serializeInterface)
 /* harmony export */ });
-/* harmony import */ var _cordova__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cordova */ "./src/internal/cordova.js");
+/* harmony import */ var _cordova__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ././cordova */ "./src/internal/cordova.js");
 /* harmony import */ var _results_Results__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../results/Results */ "./src/results/Results.js");
 /* harmony import */ var _info_DocReaderException__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../info/DocReaderException */ "./src/info/DocReaderException.js");
 /* harmony import */ var _info_RFIDException__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../info/RFIDException */ "./src/info/RFIDException.js");
@@ -1814,11 +1814,10 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const { RNDocumentReader } = _cordova__WEBPACK_IMPORTED_MODULE_0__.NativeModules
-var eventManager = new _cordova__WEBPACK_IMPORTED_MODULE_0__.NativeEventEmitter(RNDocumentReader)
+var eventManager = new _cordova__WEBPACK_IMPORTED_MODULE_0__.NativeEventEmitter(_cordova__WEBPACK_IMPORTED_MODULE_0__.RNDocumentReader)
 
 async function exec(name, params) {
-    return RNDocumentReader.exec(name, params)
+    return _cordova__WEBPACK_IMPORTED_MODULE_0__.RNDocumentReader.exec(name, params)
 }
 
 function serializeInterface(value, ctor) {
@@ -1946,14 +1945,12 @@ function _setCAProtocolCompletion(completion) {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   NativeEventEmitter: () => (/* binding */ NativeEventEmitter),
-/* harmony export */   NativeModules: () => (/* binding */ NativeModules)
+/* harmony export */   RNDocumentReader: () => (/* binding */ RNDocumentReader)
 /* harmony export */ });
 var _exec = (completion, params, errorCallback = null) => cordova.exec(completion, errorCallback, "DocumentReader", "exec", params)
 
-const NativeModules = {
-    RNDocumentReader: {
-        exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
-    }
+const RNDocumentReader = {
+    exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
 }
 
 class NativeEventEmitter {

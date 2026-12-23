@@ -1,4 +1,4 @@
-import { NativeModules, NativeEventEmitter } from 'react-native'
+import { RNDocumentReader, NativeEventEmitter } from './react-native'
 
 import { Results } from '../results/Results'
 import { DocReaderException } from '../info/DocReaderException'
@@ -10,7 +10,6 @@ import { TAChallenge } from '../rfid/TAChallenge'
 import { PACEProtocol } from '../rfid/PACEProtocol'
 import { CAProtocol } from '../rfid/CAProtocol'
 
-const { RNDocumentReader } = NativeModules
 var eventManager = new NativeEventEmitter(RNDocumentReader)
 
 export async function exec(name, params) {

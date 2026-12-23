@@ -2,5 +2,5 @@
 set -e
 
 [[ " $* " == *" --open "* || " $* " == *" -o "* ]] &&
-    open ios/Document.xcworkspace ||
+    open ios/Document.xcodeproj ||
     npx expo run:ios --device --no-bundler "$@"

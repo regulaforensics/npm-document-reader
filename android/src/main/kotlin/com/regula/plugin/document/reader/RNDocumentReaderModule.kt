@@ -8,17 +8,16 @@ import android.content.Intent
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
-import com.facebook.react.ReactPackage
+import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.ActivityEventListener
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContext
-import com.facebook.react.bridge.ReactContextBaseJavaModule
-import com.facebook.react.bridge.ReactMethod
 import com.facebook.react.bridge.ReadableArray
+import com.facebook.react.module.model.ReactModuleInfo
+import com.facebook.react.module.model.ReactModuleInfoProvider
 import com.facebook.react.modules.core.DeviceEventManagerModule
 import com.facebook.react.modules.core.PermissionAwareActivity
-import com.facebook.react.uimanager.ViewManager
 
 var listenerCount = 0
 
@@ -56,25 +55,28 @@ fun startActivityForResult(activity: Activity, intent: Intent, requestCode: Int)
     activity.startActivityForResult(intent, requestCode)
 }
 
-class RNDocumentReaderPackage : ReactPackage {
-    override fun createNativeModules(reactContext: ReactApplicationContext) = listOf(RNDocumentReaderModule(reactContext))
-    override fun createViewManagers(reactContext: ReactApplicationContext) = emptyList<ViewManager<*, *>>()
+class RNDocumentReaderPackage : BaseReactPackage() {
+    override fun getModule(name: String, reactContext: ReactApplicationContext) =
+        if (name == NativeDocumentReaderSpec.NAME) RNDocumentReaderModule(reactContext) else null
+
+    override fun getReactModuleInfoProvider() = ReactModuleInfoProvider {
+        val name = NativeDocumentReaderSpec.NAME
+        mapOf(name to ReactModuleInfo(name, name, false, false, false, true))
+    }
 }
 
-class RNDocumentReaderModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaModule(reactContext), ActivityEventListener {
+class RNDocumentReaderModule(reactContext: ReactApplicationContext) : NativeDocumentReaderSpec(reactContext), ActivityEventListener {
     init {
         binding = reactContext
         binding.addActivityEventListener(this)
     }
 
-    @ReactMethod
-    fun addListener(eventName: String) {
+    override fun addListener(eventName: String) {
         listenerCount += 1
     }
 
-    @ReactMethod
-    fun removeListeners(count: Int) {
-        listenerCount -= count
+    override fun removeListeners(count: Double) {
+        listenerCount -= count.toInt()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -85,8 +87,7 @@ class RNDocumentReaderModule(reactContext: ReactApplicationContext) : ReactConte
         onActivityResult(requestCode, resultCode, data)
     }
 
-    @ReactMethod
-    fun exec(method: String, arguments: ReadableArray, promise: Promise) {
+    override fun exec(method: String, arguments: ReadableArray, promise: Promise) {
         args = arguments.toArrayList()
         try {
             methodCall(method) { data -> promise.resolve(data.toSendable()) }
@@ -95,6 +96,4 @@ class RNDocumentReaderModule(reactContext: ReactApplicationContext) : ReactConte
             promise.reject(Throwable("Unexpected error, check logs for details"))
         }
     }
-
-    override fun getName() = "RNDocumentReader"
 }
