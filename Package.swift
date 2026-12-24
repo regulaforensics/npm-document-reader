@@ -10,7 +10,7 @@ let package = Package(
     platforms: [.iOS(.v16)],
     products: [.library(name: "document-reader", targets: ["document-reader"])],
     dependencies: [
-        .package(url: "https://github.com/regulaforensics/DocumentReader-Swift-Package", exact: "9.12.7647-nightly"),
+        .package(url: "https://github.com/regulaforensics/DocumentReader-Swift-Package", exact: "9.13.7652-nightly"),
         // Cordova and Capacitor rewrite the cordova-ios dependency, keep it on one line.
         isReactNative
             ? .package(name: "ReactNative", path: "../../../../xcframeworks")
