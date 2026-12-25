@@ -7,31 +7,25 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/document-reader": "9.13.1556-rc",
-    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.4029-rc",
-    "@regulaforensics/document-reader-btdevice": "9.12.272-rc",
-    "react-native-fs": "^2.20.0",
-    "react-native-image-picker": "^8.3.0",
-    "react-native-webview": "^14.0.1",
-    "react-native": "0.88.1",
-    "react": "19.3.1",
+    "@regulaforensics/document-reader": "9.13.1558-rc",
+    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.4014",
+    "@regulaforensics/document-reader-btdevice": "9.12.270",
+    "react-native": "0.89.1",
+    "react": "19.3.0",
     "@types/react": "19.3.0",
-    "expo": "~58.0.10",
-    "@expo/config-plugins": "~58.0.9",
-    "expo-build-properties": "~58.0.10",
+    "expo": "~59.0.6",
+    "@expo/dom-webview": "~59.0.0",
+    "expo-build-properties": "~59.0.2",
     "expo-custom-assets": "^1.5.0",
+    "expo-file-system": "~59.0.3",
+    "expo-image-picker": "~59.0.1",
     "typescript": "^7.0.2"
   },
   "overrides": {
-    "xcode": {
-      "uuid": "^11.1.1"
-    },
-    "glob@^13.0.0": "^14.0.3",
-    "minimatch@^10.0.0": "^11.0.8",
-    "@regulaforensics/document-reader": {
-      "@expo/config-plugins": {
-        "glob": "^14.0.3"
-      }
-    }
+    "glob@^10": "^14.0.6",
+    "minimatch@^10": "^11.0.8",
+    "minimatch@^9": "^11.0.8",
+    "plist@^3": "^5.0.1",
+    "uuid@^7": "^11.1.1"
   }
 }

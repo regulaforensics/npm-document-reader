@@ -496,9 +496,9 @@ public extension Customization {
             case("torchButtonOffImage"): self.torchButtonOffImage = UIImage.decode(v)
             case("livenessAnimationImage"): self.livenessAnimationImage = UIImage.decode(v)
             case("multipageButtonImage"): self.multipageButtonImage = UIImage.decode(v)
-            case("statusTextFont"): self.setValue(UIFont.decode(v), forKey: "statusTextFont")
-            case("resultStatusTextFont"): self.setValue(UIFont.decode(v), forKey: "resultStatusTextFont")
-            case("multipageButtonTextFont"): self.multipageButtonTextFont = UIFont.decode(v)
+            case("statusTextFont"): self.setValue(UIFont.decode(v, current: self.statusTextFont), forKey: "statusTextFont")
+            case("resultStatusTextFont"): self.setValue(UIFont.decode(v, current: self.resultStatusTextFont), forKey: "resultStatusTextFont")
+            case("multipageButtonTextFont"): self.multipageButtonTextFont = UIFont.decode(v, current: self.multipageButtonTextFont)
             case("customLabelStatus"): self.customLabelStatus = NSAttributedString(string: v as! String)
             case("cameraFrameLineCap"): self.cameraFrameLineCap = CGLineCap(rawValue: v as! Int32)!
             case("uiCustomizationLayer"): self.customUILayerJSON = v as? [AnyHashable: Any]
@@ -512,7 +512,7 @@ public extension Customization {
                     for (key, value) in v as! [String: Any] {
                         switch k {
                         case("colors"): if let key = DocReader.CustomizationColor.fromDartKey(key) { builder.setColor(UIColor.decode(value)!, forItem: key) }
-                        case("fonts"): if let key = DocReader.CustomizationFont.fromDartKey(key) { builder.setFont(UIFont.decode(value)!, forItem: key) }
+                        case("fonts"): if let key = DocReader.CustomizationFont.fromDartKey(key) { builder.setFont(UIFont.decode(value, current: self.uiConfiguration?.font(forItem: key))!, forItem: key) }
                         case("images"): if let key = DocReader.CustomizationImage.fromDartKey(key) { builder.setImage(UIImage.decode(value), forItem: key) }
                         case("timings"): if let key = DocReader.CustomizationTiming.fromDartKey(key) { builder.setTiming(value as! NSNumber, forItem: key) }
                         case("contentModes"): if let key = DocReader.CustomizationContentMode.fromDartKey(key) { builder.setContentMode(UIView.ContentMode(rawValue: value as! Int)!, forItem: key) }

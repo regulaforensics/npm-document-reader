@@ -7,23 +7,21 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/document-reader": "9.13.1556-rc",
-    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.4029-rc",
-    "@regulaforensics/document-reader-btdevice": "9.12.272-rc",
-    "@capacitor/cli": "^8.5.2",
-    "@capacitor/core": "^8.5.2",
-    "@capacitor/ios": "^8.5.2",
-    "@capacitor/android": "^8.5.2",
-    "@capacitor/camera": "^8.2.4",
-    "vite": "^8.3.0"
+    "@regulaforensics/document-reader": "9.13.1558-rc",
+    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.4014",
+    "@regulaforensics/document-reader-btdevice": "9.12.270",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/camera": "^9.0.2",
+    "vite": "^8.4.5"
   },
   "overrides": {
     "xcode": {
       "uuid": "^11.1.1"
     },
-    "source-map-js": "^1.2.2",
     "glob@^10": "^14.0.6",
-    "minimatch@^9": "^11.0.8",
-    "tar@^7": "^8.0.2"
+    "plist@^3": "^5.0.1"
   }
 }

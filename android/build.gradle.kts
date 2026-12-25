@@ -2,6 +2,7 @@ import com.android.build.api.dsl.LibraryExtension
 
 plugins {
     id("com.android.library")
+    id("com.facebook.react")
 }
 
 // AGP 9+ may already provide built-in Kotlin.
@@ -15,6 +16,7 @@ extensions.configure<LibraryExtension> {
 
     defaultConfig {
         minSdk = 24
+        consumerProguardFiles("consumer-rules.pro")
     }
 }
 
@@ -31,7 +33,7 @@ dependencies {
     //noinspection GradleDynamicVersion
     implementation("com.facebook.react:react-native:+")
     //noinspection GradleDependency
-    implementation("com.regula.documentreader:api:9.12.14044") {
+    implementation("com.regula.documentreader:api:9.13.14048") {
         isTransitive = true
     }
 }
