@@ -7,7 +7,7 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/document-reader": "9.13.1557-nightly",
+    "@regulaforensics/document-reader": "9.13.1560-nightly",
     "@regulaforensics/document-reader-core-fullauthrfid": "9.12.4014",
     "@regulaforensics/document-reader-btdevice": "9.12.270",
     "react-native": "0.89.1",
