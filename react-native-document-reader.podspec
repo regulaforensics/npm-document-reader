@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = 'react-native-document-reader'
-  s.version      = '9.13.1563-nightly'
+  s.version      = '9.13.1567-nightly'
   s.summary      = 'Regula React Native plugin.'
   s.license      = 'commercial'
   s.authors      = { 'RegulaForensics' => 'support@regulaforensics.com' }
@@ -9,6 +9,6 @@ Pod::Spec.new do |s|
   s.ios.deployment_target = '16.0'
   s.source_files = [ 'ios/*.swift', 'ios/RN*.mm' ]
   s.exclude_files = [ 'ios/CDVDocumentReader.swift' ]
-  s.dependency 'DocumentReaderNightly', '9.13.7658'
+  s.dependency 'DocumentReaderNightly', '9.13.7670'
   install_modules_dependencies(s)
 end
