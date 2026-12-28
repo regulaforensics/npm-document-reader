@@ -33,7 +33,7 @@ dependencies {
     //noinspection GradleDynamicVersion
     implementation("com.facebook.react:react-native:+")
     //noinspection GradleDependency
-    implementation("com.regula.documentreader:api:9.12.14054") {
+    implementation("com.regula.documentreader:api:9.13.14055") {
         isTransitive = true
     }
 }
