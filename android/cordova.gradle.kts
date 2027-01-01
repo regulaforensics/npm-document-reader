@@ -17,7 +17,7 @@ repositories {
 
 dependencies {
     //noinspection GradleDependency
-    add("implementation", "com.regula.documentreader:api:9.13.14074") {
+    add("implementation", "com.regula.documentreader:api:9.12.14077") {
         isTransitive = true
     }
 }
